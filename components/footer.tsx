@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SoundToggle } from "#components/sound/SoundToggle";
 
 export const Footer = () => {
   return (
@@ -14,6 +15,7 @@ export const Footer = () => {
           <Link href="/assets/Fullchee-Resume.pdf" className="mx-3 font-bold no-underline">
             Resume
           </Link>
+          <SoundToggle />
         </div>
 
         <p className="text-center text-xs">

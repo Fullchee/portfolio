@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { HomeLogoLink } from "#components/sound/HomeLogoLink";
 
 const HeaderItem = ({ href, label }: { href: string; label: string }) => {
   return (
@@ -18,15 +18,7 @@ export const Header = () => {
         <nav className="mx-auto max-w-6xl pl-2 md:px-20">
           <ul className="no-list-item flex max-w-7xl list-none">
             <li className="mr-auto pt-4 pl-0">
-              <Link href="/">
-                <Image
-                  src="/fullchee.svg"
-                  alt="home page"
-                  width={50}
-                  height={40}
-                  className="dark:invert"
-                />
-              </Link>
+              <HomeLogoLink />
             </li>
             <HeaderItem href="/project" label="projects" />
             {/* <HeaderItem href="https://fullcheezhang.com" label="notes" /> */}

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { Database, ExternalLink, GitBranch } from "lucide-react";
+import { Database, ExternalLink, GitBranch, Volume2, VolumeX } from "lucide-react";
 import { iconFiles, iconFilesDirectory } from "#components/common/icons/files";
 import { SvgCss } from "./css";
 import SvgGitHub from "./github";
@@ -35,6 +35,8 @@ const drawnIcons = {
   },
   react: { draw: () => <SvgReact className={fillClassName} />, credit: fontAwesome("react") },
   sass: { draw: () => <SvgSass className={fillClassName} />, credit: fontAwesome("sass") },
+  "volume-off": { draw: () => <VolumeX size="1em" />, credit: lucide("volume-x") },
+  "volume-on": { draw: () => <Volume2 size="1em" />, credit: lucide("volume-2") },
 } satisfies Record<string, { draw: () => ReactNode; credit: IconCredit }>;
 
 type DrawnIconName = keyof typeof drawnIcons;

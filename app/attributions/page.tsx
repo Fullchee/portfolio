@@ -3,7 +3,7 @@ import { buildMetadata } from "#lib/metadata";
 
 export const metadata = buildMetadata({
   title: "Attributions",
-  description: "Icon attributions used on fullchee.com",
+  description: "Icon and sound attributions used on fullchee.com",
   path: "/attributions",
 });
 
@@ -37,6 +37,11 @@ export default function AttributionsPage() {
       {iconCredits.map((credit) => (
         <Attribution key={credit.name} credit={credit} />
       ))}
+      <li>
+        <a href="https://buttons.joshwcomeau.com">
+          Click sounds by Josh W. Comeau, licensed under MIT
+        </a>
+      </li>
     </ul>
   );
 }
