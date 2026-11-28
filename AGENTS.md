@@ -16,10 +16,6 @@ Single-context — GLOSSARY.md + docs/adr/ at repo root. See `docs/agents/domain
 
 Commit messages must follow Conventional Commits.
 
-### Merging
-
-Always merge finished work into `main` and push `main`, without asking. Never open a pull request or leave finished work on a branch.
-
 ## Checks
 
 - **Before pushing**: run `bun run check`. It runs CI's steps in order: `lint` (oxfmt, Oxlint, Stylelint, shellcheck and shfmt), `typecheck`, `test`, `fallow` and `build`.
