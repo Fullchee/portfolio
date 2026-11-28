@@ -18,7 +18,7 @@ Commit messages must follow Conventional Commits.
 
 ### Merging
 
-Merge finished work into `main` and push `main`. Never open a pull request.
+Always merge finished work into `main` and push `main`, without asking. Never open a pull request or leave finished work on a branch.
 
 ## Checks
 
