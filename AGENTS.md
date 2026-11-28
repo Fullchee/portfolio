@@ -36,6 +36,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
+## Git
+
+- **Pull requests only**: never commit to `main` or push it. Commit on a branch, push the branch and open a PR with `gh pr create`; `main` changes only through merged PRs.
+
 ## Failure log
 
 - Commitlint runs from lefthook's `commit-msg` hook; lefthook ignores unknown hook names, so a misnamed hook never runs.
