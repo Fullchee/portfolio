@@ -47,7 +47,7 @@ Routes live under `app/` (Next.js App Router) with server components by default.
 
 ## Deploy
 
-The site is hosted on Vercel (`vercel.json`). Push to `main` to deploy (automatic).
+The site is hosted on Vercel (`vercel.json`). Merging a PR into `main` deploys it (automatic).
 GitHub Actions (`.github/workflows/ci.yml`) builds every push to `main` and every PR.
 
 ## Issues
