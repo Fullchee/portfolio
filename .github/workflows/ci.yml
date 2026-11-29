@@ -1,6 +1,6 @@
 name: CI
 
-# Docs-only changes skip CI: nothing ships from them, and secrets.yml still scans them.
+# Docs-only pushes to main skip CI: their PR already passed it. PRs always run it, since the ruleset requires its check.
 on:
   push:
     branches: ["main"]
@@ -9,9 +9,6 @@ on:
       - "docs/**"
   pull_request:
     types: [opened, synchronize, reopened]
-    paths-ignore:
-      - "**/*.md"
-      - "docs/**"
 
 permissions:
   contents: read
