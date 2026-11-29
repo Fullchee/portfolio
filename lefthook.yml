@@ -1,5 +1,9 @@
 #   https://lefthook.dev/configuration/
 pre-commit:
+  # A script, not a command: lefthook skips commands when a commit has no staged files.
+  scripts:
+    no-commit-to-main.sh:
+      runner: bash
   commands:
     # Formats the staged files and stages the result, so a commit never fails on style alone.
     format:
@@ -27,6 +31,11 @@ commit-msg:
 
 # Lints only the pushed files for speed; CI lints the whole repo.
 pre-push:
+  # A script, not a command: lefthook skips commands when a push adds no new files.
+  scripts:
+    no-push-to-main.sh:
+      use_stdin: true
+      runner: bash
   commands:
     # Type-aware with JS plugins, so it runs here rather than on every commit.
     oxlint:
