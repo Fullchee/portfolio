@@ -1,7 +1,7 @@
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   // Its 5-day minimumReleaseAge matches `install.minimumReleaseAge = 432000` in bunfig.toml.
-  extends: ["github>Fullchee/renovate-config"],
+  extends: ["github>Fullchee/renovate-config", "helpers:pinGitHubActionDigests"],
 
   enabledManagers: ["bun", "github-actions"],
 
