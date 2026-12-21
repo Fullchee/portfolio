@@ -2,7 +2,8 @@
   "enabledPlugins": {
     "cloudinary@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true,
-    "worktrunk@worktrunk": true
+    "worktrunk@worktrunk": true,
+    "workflows@fullchee": true
   },
   "extraKnownMarketplaces": {
     "worktrunk": {
@@ -10,6 +11,13 @@
         "source": "github",
         "repo": "max-sixty/worktrunk"
       }
+    },
+    "fullchee": {
+      "source": {
+        "source": "github",
+        "repo": "Fullchee/skills"
+      },
+      "autoUpdate": true
     }
   },
   "hooks": {
