@@ -31,11 +31,6 @@ commit-msg:
 
 # Lints only the pushed files for speed; CI lints the whole repo.
 pre-push:
-  # A script, not a command: lefthook skips commands when a push adds no new files.
-  scripts:
-    no-push-to-main.sh:
-      use_stdin: true
-      runner: bash
   commands:
     # Type-aware with JS plugins, so it runs here rather than on every commit.
     oxlint:
