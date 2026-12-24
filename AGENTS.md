@@ -19,12 +19,12 @@ Commit messages must follow Conventional Commits.
 ## Checks
 
 - **Before pushing**: run `bun run check`. It runs CI's steps in order: `lint` (oxfmt, Oxlint, Stylelint, shellcheck and shfmt), `typecheck`, `test`, `fallow` and `build`.
-- **Oxlint** is the only linter, type-aware through `oxlint-tsgolint`. Its rules come from journal-native's `.oxlintrc.json`; port a rule change between the two repos. JS plugins get no type information, so leave out any plugin rule that needs it.
+- **Oxlint** is the only linter, type-aware through `oxlint-tsgolint`. Its rules come from journal's `.oxlintrc.json`; port a rule change between the two repos. JS plugins get no type information, so leave out any plugin rule that needs it.
 - **TypeScript**: `tsc` is TS 7 from `@typescript/native`; the `typescript` package stays the TS 6 alias the lint plugins need (`scripts/repo-config.test.ts` guards it).
 - **Anti-slop**: `tools/oxlint/anti-slop/` is vendored; update it with `/install-anti-slop`, never by hand.
 - **Fallow** has no baseline: fix each finding. It runs only `dead-code` and `dupes`; health scores without coverage are estimates.
 - **Worktrees**: create them with `wt switch --create <branch>`. Its setup copies `CLAUDE.local.md` and `.env*`, then installs packages.
-- **Shared setup files**: `scripts/install-if-lock-changed.sh`, `scripts/prune-worktrees.sh` and `.claude/hooks/format-edited-file.sh` come from `~/personal-projects/journal-native`. Edit them there, then run its `scripts/sync-shared-setup.sh` with this repo's path.
+- **Shared setup files**: `scripts/install-if-lock-changed.sh`, `scripts/prune-worktrees.sh` and `.claude/hooks/format-edited-file.sh` come from `~/personal-projects/journal`. Edit them there, then run its `scripts/sync-shared-setup.sh` with this repo's path.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
@@ -36,7 +36,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-## Failure log
+## Lessons log
 
 - Commitlint runs from lefthook's `commit-msg` hook; lefthook ignores unknown hook names, so a misnamed hook never runs.
 - Title a merge commit with an allowed type such as `refactor:`; commitlint rejects `merge:`, though older history uses it.

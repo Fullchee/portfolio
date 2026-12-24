@@ -54,35 +54,7 @@ GitHub Actions (`.github/workflows/ci.yml`) builds every push to `main` and ever
 
 Tracked in [GitHub Issues](https://github.com/Fullchee/portfolio/issues).
 
-## Previous Portfolios
+## More docs
 
-### [2020 Portfolio](https://github.com/Fullchee/2020-portfolio)
-
-- Gatsby
-- filter by tech
-- ![2020-portfolio-screenshot.png](images/2020-portfolio-screenshot.png)
-
-### [2019 Portfolio](https://github.com/Fullchee/2019-portfolio)
-
-- Vanilla HTML, CSS
-- [Based on this template](https://ryanfitzgerald.github.io/devportfolio/)
-
-## Dependencies
-
-- next
-  - [the react docs](https://react.dev/learn/start-a-new-react-project) recommend a framework and Next can do all the things (but I just need a static site)
-- @next/mdx
-  - write pages like `/uses` in MDX
-- @vercel/analytics, @vercel/speed-insights
-  - traffic and performance metrics on Vercel
-
-### Dev dependencies
-
-- sharp
-  - convert large images to smaller web friendly images of varying dimensions
-  - Cloudinary images are still allowed in `next.config.mjs`
-  - [Used for production builds](https://nextjs.org/docs/messages/sharp-missing-in-production)
-- oxlint, oxfmt
-  - lint and format
-- lefthook, commitlint
-  - git hooks and commit message checks
+- [Dependencies](docs/dependencies.md): why each package is here.
+- [Previous portfolios](docs/previous-portfolios.md): the 2019 and 2020 sites.
