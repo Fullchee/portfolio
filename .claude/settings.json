@@ -2,10 +2,10 @@
   "enabledPlugins": {
     "cloudinary@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true,
-    "workflows@fullchee": true
+    "fz@fz": true
   },
   "extraKnownMarketplaces": {
-    "fullchee": {
+    "fz": {
       "source": {
         "source": "github",
         "repo": "Fullchee/skills"
