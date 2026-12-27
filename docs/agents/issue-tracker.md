@@ -1,50 +1,50 @@
-# Issue tracker: GitHub
+# Issue tracker: Backlog.md
 
-Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all operations.
+Tasks and PRDs for this repo are Markdown files in `backlog/tasks/`, managed with the [Backlog.md](https://github.com/MrLesk/Backlog.md) CLI. Run it as `bun run backlog <command>`. Never use `npx backlog`: that is another package.
+
+The repo is public, so tasks are too: keep private details, internal ticket keys and teammate names out of them.
 
 ## Conventions
 
-- **Create an issue**: `gh issue create --title "..." --body "..."`. Use a heredoc for multi-line bodies.
-- **Read an issue**: `gh issue view <number> --json number,title,body,labels,comments`.
-- **List issues**: `gh issue list --state open --json number,title,body,labels,comments --jq '[.[] | {number, title, body, labels: [.labels[].name], comments: [.comments[].body]}]'` with appropriate `--label` and `--state` filters.
-- **Make an issue a sub-issue of a parent**: `gh issue create --parent <parent> ...`, or `gh issue edit <parent> --add-sub-issue <child>` afterwards (`gh` 2.94+). Older `gh`: `gh api --method POST repos/<owner>/<repo>/issues/<parent>/sub_issues -F sub_issue_id=<child-db-id>` (database id, as in **Blocking** below). Without sub-issues, put `Part of #<parent>` at the top of the child body.
-- **Blocking**: GitHub's **native issue dependencies**, the canonical, UI-visible representation. Add an edge with `gh issue create --blocked-by <n>,<n> ...` or `gh issue edit <child> --add-blocked-by <blocker>` (`gh` 2.94+). Older `gh`: `gh api --method POST repos/<owner>/<repo>/issues/<child>/dependencies/blocked_by -F issue_id=<blocker-db-id>`, where `<blocker-db-id>` is the blocker's numeric **database id** (`gh api repos/<owner>/<repo>/issues/<n> --jq .id`, _not_ the `#number` or `node_id`). Where dependencies aren't available, fall back to a `Blocked by: #<n>, #<n>` line at the top of the child body. A ticket is unblocked when every blocker is closed.
-- **Count open blockers**: `gh api repos/<owner>/<repo>/issues/<n> --jq .issue_dependencies_summary.blocked_by` (open blockers only; 0 means startable). `gh issue view <n> --json blockedBy` also lists closed blockers, so filter it: `--jq '[.blockedBy.nodes[] | select(.state == "OPEN")] | length'`.
-- **Comment on an issue**: `gh issue comment <number> --body "..."`
-- **Apply / remove labels**: `gh issue edit <number> --add-label "..."` / `--remove-label "..."`
-- **Close**: post the explanation with `gh issue comment <number> --body "..."`, then `gh issue close <number>`. On an already-closed issue, `gh issue close --comment` drops the comment and still exits 0.
+- **Change tasks with the CLI**, never by hand: it keeps the history and the links between tasks correct.
+- **Guides**: for task-writing guidance, run `bun run backlog agent-instructions <guide>` (`task-creation`, `task-execution`, `task-finalization` or `records`). The rules in this file win.
+- **Create**: `bun run backlog task create "<title>" -d "<body>" --ac "<criterion>" -l <label>`
+- **Read**: `bun run backlog task view <id> --plain` shows the body and the comments.
+- **List**: `bun run backlog task list --plain`. Add `--ready`, `--labels <label>`, `--parent <id>`, `--search "<words>"` or `--json`.
+- **Comment**: `bun run backlog task edit <id> --comment "<text>" --comment-author @<name>`
+- **Labels**: `--add-label <label>` and `--remove-label <label>` on `task edit`.
+- **Close**: check each verified criterion with `--check-ac <n>`, then run `bun run backlog task edit <id> -s Done --final-summary "<result>"`
+- **Reject**: comment with the reason, add the `wontfix` label, then run `bun run backlog task archive <id>`.
+- **Ask the owner**: `bun run backlog task ask <id> "<question>"`. It shows under "Waiting for you" on the board, and `task answer <id> <n> "<answer>"` records the reply.
+- **Board**: the owner runs `bun run backlog browser`.
 
-Infer the repo from `git remote -v`; `gh` does this automatically when run inside a clone.
+Commit a task's change with the work it describes, and name the task (`TASK-26`) in the commit body. A task change reaches other sessions when it is on `main`; the CLI also reads the other worktrees on this machine.
 
-File issues only into the user's own repo. Never file into `mattpocock/skills` (the repo these skills come from) unless the user owns it. In a fork, `gh` can default to the upstream parent, so before the first `gh issue create` of a session, check the target with `gh repo view --json nameWithOwner` and confirm it with the user if it is not their repo.
+Tasks 17 to 32 keep the number of the GitHub issue they came from. A `#N` in older commits and docs is that issue. Issues closed before the move on 2026-12-26 stay on GitHub, with no task.
+
+## What stays on GitHub
+
+Renovate writes its `Dependency Dashboard` to issue #23. Do not copy it into a task. For any `gh` call, prefix `GH_TOKEN=$(gh auth token --user Fullchee)`; never run `gh auth switch`.
 
 ## Pull requests as a triage surface
 
 **PRs as a request surface: no.** _(Set to `yes` if this repo treats external PRs as feature requests; `/triage` reads this flag.)_
 
-When set to `yes`, PRs run through the same labels and states as issues, using the `gh pr` equivalents:
-
-- **Read a PR**: `gh pr view <number>`, then `gh pr view <number> --comments` (off a TTY, `--comments` prints only the comments, not the body), and `gh pr diff <number>` for the diff.
-- **List external PRs for triage**: `gh api --paginate 'repos/{owner}/{repo}/pulls?state=open' --jq '.[] | select(.author_association | IN("OWNER","MEMBER","COLLABORATOR") | not) | {number, title, author: .user.login, author_association, labels: [.labels[].name]}'`.
-- **Comment / label / close**: `gh pr comment`, `gh pr edit --add-label`/`--remove-label`, `gh pr close`.
-
-GitHub shares one number space across issues and PRs, so a bare `#42` may be either: resolve with `gh pr view 42` and fall back to `gh issue view 42`.
-
 ## When a skill says "publish to the issue tracker"
 
-Create a GitHub issue.
+Create a task.
 
 ## When a skill says "fetch the relevant ticket"
 
-Read it as in **Read an issue** above.
+Run `bun run backlog task view <id> --plain`.
 
 ## Wayfinding operations
 
-Used by `/wayfinder`. The **map** is a single issue with **child** issues as tickets.
+Used by `/wayfinder`. The **map** is a single task with **child** tasks as tickets.
 
-- **Map**: a single issue labelled `wayfinder:map`, holding the Notes / Decisions-so-far / Fog body. `gh issue create --label wayfinder:map`.
-- **Child ticket**: an issue linked to the map as a GitHub sub-issue (see **Make an issue a sub-issue of a parent**). Where sub-issues aren't enabled, add the child to a task list in the map body and put `Part of #<map>` at the top of the child body. Labels: `wayfinder:<type>` (`research`/`prototype`/`grilling`/`task`). Once claimed, the ticket is assigned to the driving dev.
-- **Blocking**: see **Blocking** under Conventions.
-- **Frontier query**: list the map's open children (`gh issue list --state open`, scoped to the map's sub-issues / task list), drop any with an open blocker (see **Count open blockers**, or an open issue in the `Blocked by` line) or an assignee; first in map order wins.
-- **Claim**: `gh issue edit <n> --add-assignee @me`, the session's first write.
-- **Resolve**: `gh issue comment <n> --body "<answer>"`, then `gh issue close <n>`, then append a context pointer (gist + link) to the map's Decisions-so-far.
+- **Map**: a task labelled `wayfinder:map` that holds the Notes, Decisions so far and Fog body.
+- **Child ticket**: `task create "<title>" -p <map id> -l wayfinder:<type>` (`research`, `prototype`, `grilling` or `task`).
+- **Blocking**: `task edit <id> --add-dep <blocker id>`. A ticket is unblocked when every dependency is Done.
+- **Frontier query**: `task list --parent <map id> --ready --json`, then drop any with an assignee.
+- **Claim**: `task edit <id> -a @Fullchee -s "In Progress"`, the session's first write. If the CLI asks for `--take-over`, another session holds the ticket: choose another one.
+- **Resolve**: `task edit <id> --comment "<answer>" -s Done`, then add the decision to the map with `task edit <map id> --append-notes "- <title> (<id>): <gist>"`.

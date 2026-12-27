@@ -50,9 +50,9 @@ Routes live under `app/` (Next.js App Router) with server components by default.
 The site is hosted on Vercel (`vercel.json`). Merging a PR into `main` deploys it (automatic).
 GitHub Actions (`.github/workflows/ci.yml`) builds every push to `main` and every PR.
 
-## Issues
+## Tasks
 
-Tracked in [GitHub Issues](https://github.com/Fullchee/portfolio/issues).
+Open work lives in `backlog/tasks/`. Run `bun run backlog browser` to see the board. Commands: [docs/agents/issue-tracker.md](docs/agents/issue-tracker.md).
 
 ## More docs
 

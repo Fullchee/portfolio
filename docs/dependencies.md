@@ -15,5 +15,7 @@
   - [Used for production builds](https://nextjs.org/docs/messages/sharp-missing-in-production)
 - oxlint, oxfmt
   - lint and format
+- backlog.md
+  - task tracker CLI for `backlog/`
 - lefthook, commitlint
   - git hooks and commit message checks

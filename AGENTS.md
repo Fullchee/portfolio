@@ -4,7 +4,7 @@ Playbook: `~/personal-projects/home/docs/playbooks/nextjs-site.md`. Add lessons 
 
 ### Issue tracker
 
-Issues tracked in GitHub Issues (Fullchee/portfolio), via the gh CLI. See `docs/agents/issue-tracker.md`.
+Backlog.md tasks in `backlog/`, through `bun run backlog`. Read `docs/agents/issue-tracker.md` before you create, claim or close a task.
 
 ### Triage labels
 
