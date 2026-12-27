@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 # The official installer puts mise here, which may not be on PATH yet.
-export PATH="$HOME/.local/bin:$PATH"
+export PATH="${HOME}/.local/bin:${PATH}"
 if ! command -v mise >/dev/null; then
 	curl -fsSL https://mise.run | sh
 fi

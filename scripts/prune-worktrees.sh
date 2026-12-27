@@ -8,7 +8,8 @@ idle_days="${PRUNE_IDLE_DAYS:-14}"
 target=origin/main
 default_branch="${target#origin/}"
 
-cd "$(git rev-parse --show-toplevel)"
+repo_root="$(git rev-parse --show-toplevel)"
+cd "${repo_root}"
 
 # Squash merges and deleted remote branches are only visible after a fetch.
 git fetch --prune --quiet origin || echo "prune-worktrees: fetch failed; using local refs" >&2
@@ -17,10 +18,11 @@ git worktree prune
 # Pruning treats the current worktree like any other, so lock it to keep this session's directory.
 main_checkout="$(git worktree list --porcelain | sed -n '1s/^worktree //p')"
 lock_reason="prune-worktrees: in use"
+git_dir="$(git rev-parse --git-dir)"
 # A run killed by the hook timeout skips its EXIT trap, so a lock with this reason is a leftover to reclaim.
 if [[ "${PWD}" != "${main_checkout}" ]] && {
 	git worktree lock --reason "${lock_reason}" "${PWD}" 2>/dev/null ||
-		[[ "$(cat "$(git rev-parse --git-dir)/locked" 2>/dev/null)" = "${lock_reason}" ]]
+		[[ "$(cat "${git_dir}/locked" 2>/dev/null || true)" == "${lock_reason}" ]]
 }; then
 	trap 'git worktree unlock "$PWD"' EXIT
 fi
@@ -33,9 +35,10 @@ idle_cutoff=$((now - idle_days * 86400))
 # Full refs, because a tag with the branch's name would win over the bare name.
 is_integrated() {
 	git merge-base --is-ancestor "refs/heads/$1" "${target}" && return 0
-	local merged_tree
+	local merged_tree target_tree
 	merged_tree="$(git merge-tree --write-tree "${target}" "refs/heads/$1" 2>/dev/null)" || return 1
-	[[ "${merged_tree}" = "$(git rev-parse "${target}^{tree}")" ]]
+	target_tree="$(git rev-parse "${target}^{tree}")" || return 1
+	[[ "${merged_tree}" == "${target_tree}" ]]
 }
 
 # A branch just created from main looks merged, so its age comes from the time of its oldest reflog entry, not of its commit; no reflog counts as new.
@@ -80,6 +83,7 @@ remove_worktree() {
 	git worktree prune
 	nohup rm -rf "${trash}" >/dev/null 2>&1 &
 	# A PR merged into another PR's branch is not in main yet, so its branch stays.
+	# shellcheck disable=SC2310 # it returns 1 on each failure itself.
 	if is_integrated "${branch}"; then
 		delete_branch "${branch}"
 	else
@@ -103,32 +107,47 @@ if ! merged_heads="$(gh pr list --state merged --limit 100 --json headRefName,he
 	echo "prune-worktrees: gh pr list failed; skipping merged-PR check" >&2
 fi
 
+# `set -e` again, because a command substitution turns it off.
+worktrees="$(
+	set -e
+	linked_worktrees
+)"
 while IFS=$'\t' read -r path branch head locked; do
+	# No linked worktrees still reads as one empty line.
+	[[ -n "${path}" ]] || continue
 	# A second session in this worktree finds the first one's lock and releases it on exit, so the lock alone cannot protect it.
-	[[ "${path}" = "${PWD}" ]] && continue
-	[[ "${locked}" = 1 ]] && continue
+	[[ "${path}" == "${PWD}" ]] && continue
+	[[ "${locked}" == 1 ]] && continue
+	# shellcheck disable=SC2310 # it reports a failed status as uncommitted changes.
 	has_uncommitted_changes "${path}" && continue
 	# A merged PR whose head is the worktree's HEAD proves the branch holds no new work, so it skips the age guard.
+	# shellcheck disable=SC2310 # each check returns 1 when its git command fails, which keeps the worktree.
 	if grep -Fxq "${branch}"$'\t'"${head}" <<<"${merged_heads}" ||
 		{ is_integrated "${branch}" && is_old_enough "${branch}" && is_worktree_old_enough "${path}"; }; then
 		remove_worktree "${path}" "${branch}"
 	fi
-done < <(linked_worktrees)
+done <<<"${worktrees}"
 
 checked_out="$(git worktree list --porcelain | sed -n 's|^branch refs/heads/||p')"
 main_branch="$(git -C "${main_checkout}" branch --show-current)"
+branches="$(git for-each-ref --format=$'%(refname:lstrip=2)\t%(committerdate:unix)\t%(upstream:track)' refs/heads)"
 while IFS=$'\t' read -r branch committed_at track; do
-	{ [[ "${branch}" = "${main_branch}" ]] || [[ "${branch}" = "${default_branch}" ]]; } && continue
+	# No branches still reads as one empty line.
+	[[ -n "${branch}" ]] || continue
+	{ [[ "${branch}" == "${main_branch}" ]] || [[ "${branch}" == "${default_branch}" ]]; } && continue
+	# shellcheck disable=SC2310 # both checks return 1 when their git command fails, which keeps the branch.
 	if is_integrated "${branch}"; then
 		if ! grep -Fxq "${branch}" <<<"${checked_out}" && is_old_enough "${branch}"; then
 			delete_branch "${branch}"
 		fi
-	elif [[ "${track}" = "[gone]" ]]; then
+	elif [[ "${track}" == "[gone]" ]]; then
 		echo "remote gone, unmerged: ${branch}"
 	elif [[ "${committed_at}" -lt "${idle_cutoff}" ]]; then
-		echo "idle since $(git log -1 --format=%cs "refs/heads/${branch}"), unmerged: ${branch}"
+		# Another session can delete the branch first.
+		last_commit="$(git log -1 --format=%cs "refs/heads/${branch}" || true)"
+		echo "idle since ${last_commit}, unmerged: ${branch}"
 	fi
-done < <(git for-each-ref --format=$'%(refname:lstrip=2)\t%(committerdate:unix)\t%(upstream:track)' refs/heads)
+done <<<"${branches}"
 
 # The weave merge driver leaves its temp files at the root; a day-old one belongs to no running merge.
 find "${main_checkout}" -maxdepth 1 -name '.merge_file_*' -mmin +1440 -delete

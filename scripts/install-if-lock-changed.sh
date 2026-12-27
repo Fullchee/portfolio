@@ -11,9 +11,12 @@ fi
 lockfile_hash=$(git hash-object bun.lock)
 installed_hash_file=node_modules/.installed-bun-lock-hash
 
-if [[ -f $installed_hash_file ]] && [[ $(cat "$installed_hash_file") == "$lockfile_hash" ]]; then
+# A missing file reads as empty, which never matches.
+installed_hash=$(cat "${installed_hash_file}" 2>/dev/null || true)
+
+if [[ "${installed_hash}" == "${lockfile_hash}" ]]; then
 	exit 0
 fi
 
 bun install --frozen-lockfile
-echo "$lockfile_hash" >"$installed_hash_file"
+echo "${lockfile_hash}" >"${installed_hash_file}"

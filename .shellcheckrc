@@ -1,0 +1,2 @@
+# Every optional check, including the ones that catch failures `set -e` hides.
+enable=all

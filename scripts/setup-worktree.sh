@@ -6,10 +6,10 @@ cd "$(dirname "$0")/.."
 
 # Untracked local files live only in the main checkout.
 main_checkout="$(git worktree list --porcelain | sed -n '1s/^worktree //p')"
-if [ "$main_checkout" != "$PWD" ]; then
+if [[ "${main_checkout}" != "${PWD}" ]]; then
 	for f in CLAUDE.local.md .env .env.local; do
-		if [ -f "$main_checkout/$f" ] && [ ! -f "$f" ]; then
-			cp "$main_checkout/$f" "$f"
+		if [[ -f "${main_checkout}/${f}" ]] && [[ ! -f "${f}" ]]; then
+			cp "${main_checkout}/${f}" "${f}"
 		fi
 	done
 fi
