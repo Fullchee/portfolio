@@ -1,6 +1,6 @@
 name: CI
 
-# Docs-only pushes to main skip CI: their PR already passed it. PRs always run it, since the ruleset requires its check.
+# Work lands on main without a PR, so this push run is the only CI most changes get.
 on:
   push:
     branches: ["main"]
