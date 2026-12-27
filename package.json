@@ -67,16 +67,6 @@
     "stylelint-config-standard": "^41.0.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2"
   },
-  "devEngines": {
-    "packageManager": {
-      "name": "bun",
-      "version": ">=1.4.4"
-    },
-    "runtime": {
-      "name": "node",
-      "version": "26.x"
-    }
-  },
   "trustedDependencies": [
     "esbuild",
     "lefthook",

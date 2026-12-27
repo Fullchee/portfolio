@@ -1,8 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Strips range operators like ">=" from devEngines.packageManager.version.
-BUN_VERSION=$(jq -r '.devEngines.packageManager.version | sub("^[^0-9]+"; "")' package.json)
-curl -fsSL https://bun.sh/install | bash -s "bun-v$BUN_VERSION"
-bun install
-bun run install-precommit
+cd "$(dirname "$0")"
+
+# The official installer puts mise here, which may not be on PATH yet.
+export PATH="$HOME/.local/bin:$PATH"
+if ! command -v mise >/dev/null; then
+	curl -fsSL https://mise.run | sh
+fi
+
+# Named tools only: --locked fails on global tools, which mise.lock doesn't list.
+mise install --locked node bun shellcheck shfmt
+mise exec -- bun install
+mise exec -- bun run install-precommit

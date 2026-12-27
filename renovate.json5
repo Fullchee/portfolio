@@ -3,7 +3,7 @@
   // Its 5-day minimumReleaseAge matches `install.minimumReleaseAge = 432000` in bunfig.toml.
   extends: ["github>Fullchee/renovate-config"],
 
-  enabledManagers: ["bun", "github-actions"],
+  enabledManagers: ["bun", "github-actions", "mise"],
 
   // Renovate merges once CI passes; the repo merges to main without human-reviewed PRs.
   platformAutomerge: false,
@@ -18,9 +18,6 @@
       matchPackageNames: ["typescript", "@typescript/typescript6"],
       enabled: false,
     },
-
-    // devEngines ranges are minimums for bun and node; mise pins the local versions.
-    { matchManagers: ["bun"], matchDepNames: ["bun", "node"], enabled: false },
 
     // Groups that move together. Later rules win, so the named groups below pull their packages out of this one.
     {
@@ -51,5 +48,6 @@
       groupName: "tailwind",
     },
     { matchManagers: ["github-actions"], groupName: "github actions" },
+    { matchManagers: ["mise"], groupName: "mise tools" },
   ],
 }

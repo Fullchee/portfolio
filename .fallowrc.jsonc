@@ -5,7 +5,7 @@
   "workspaces": {
     "patterns": ["."],
   },
-  // lint:sh runs the system shellcheck and shfmt (Homebrew locally; CI installs pinned releases).
+  // lint:sh runs the shellcheck and shfmt that mise.toml pins.
   "ignoreBinaries": ["shellcheck", "shfmt"],
   "ignoreDependencies": [
     "@next/mdx",

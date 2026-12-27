@@ -16,9 +16,9 @@ Inspired by
 
 ## Setup
 
-Requires Node 26 and Bun 1.4. Versions live in `devEngines` in `package.json`.
+[mise](https://mise.jdx.dev) installs Node, Bun, shellcheck and shfmt at the versions in `mise.toml`.
 
-1. `./setup.sh` installs Bun, installs dependencies and sets up the git hooks.
+1. `./setup.sh` installs mise if it is missing, then the tools, the packages and the git hooks.
 2. `bun dev` starts the site at http://localhost:3000.
 
 ## Scripts

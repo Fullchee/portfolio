@@ -21,6 +21,7 @@ Commit messages must follow Conventional Commits.
 ## Checks
 
 - **Before pushing**: run `bun run check`. It runs CI's steps in order: `lint` (oxfmt, Oxlint, Stylelint, shellcheck and shfmt), `typecheck`, `test`, `fallow` and `build`.
+- **Tool versions**: Node, Bun, shellcheck and shfmt live only in `mise.toml`. After changing one, run `mise lock --platform linux-x64,macos-arm64`; CI installs with `--locked`.
 - **Oxlint** is the only linter, type-aware through `oxlint-tsgolint`. Its rules come from journal's `.oxlintrc.json`; port a rule change between the two repos. JS plugins get no type information, so leave out any plugin rule that needs it.
 - **TypeScript**: `tsc` is TS 7 from `@typescript/native`; the `typescript` package stays the TS 6 alias the lint plugins need (`scripts/repo-config.test.ts` guards it).
 - **Anti-slop**: `tools/oxlint/anti-slop/` is vendored; update it with `/install-anti-slop`, never by hand.
