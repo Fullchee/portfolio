@@ -1,3 +1,5 @@
+Playbook: `~/personal-projects/home/docs/playbooks/nextjs-site.md`. Add lessons that apply to every project of this type there, not here.
+
 ## Agent skills
 
 ### Issue tracker
