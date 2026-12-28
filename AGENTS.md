@@ -1,4 +1,4 @@
-Playbook: `~/personal-projects/home/docs/playbooks/nextjs-site.md`. Add lessons that apply to every project of this type there, not here.
+Playbook: the `fz:playbook` skill, page `nextjs-site`. Add lessons that apply to every project of this type there, not here.
 
 ## Agent skills
 
