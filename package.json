@@ -56,7 +56,7 @@
     "backlog.md": "2.0.5",
     "eslint-plugin-regexp": "^3.3.3",
     "eslint-plugin-sonarjs": "^4.2.2",
-    "eslint-plugin-unicorn": "^79.0.0",
+    "eslint-plugin-unicorn": "^81.0.2",
     "fallow": "^3.42.0",
     "lefthook": "^2.2.2",
     "oxfmt": "^0.78.0",
