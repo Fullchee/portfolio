@@ -8,6 +8,8 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   server: { port: 3000 },
+  // Keeps hashed files apart from public/assets, so public/_headers can cache them forever.
+  build: { assetsDir: "_build" },
   plugins: [
     cloudflare({ viteEnvironment: { name: "ssr" } }),
     tanstackStart({
