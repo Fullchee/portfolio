@@ -127,6 +127,10 @@
     @apply text-link-hover;
   }
 
+  pre {
+    overflow-x: auto;
+  }
+
   code {
     padding: 2px 4px;
     font-size: 0.9em;
