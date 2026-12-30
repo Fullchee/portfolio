@@ -107,6 +107,10 @@
 
 /* Write your own custom base styles here */
 @layer base {
+  body {
+    overflow-wrap: break-word;
+  }
+
   ::selection {
     background-color: color-mix(in srgb, var(--color-brand-400) 35%, transparent);
   }

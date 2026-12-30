@@ -38,7 +38,12 @@ const renderSite = async () => {
   const ai = createRoute({
     getParentRoute: () => root,
     path: "/ai",
-    component: () => <h1>AI page</h1>,
+    component: () => (
+      <>
+        <h1>AI page</h1>
+        <a href="https://example.com">{`https://example.com/${"long".repeat(20)}`}</a>
+      </>
+    ),
   });
 
   const router = createRouter({
@@ -82,6 +87,7 @@ describe("on a phone", () => {
     await menu.getByRole("link", { name: "How I use AI" }).click();
     await expect.element(page.getByRole("heading", { name: "AI page" })).toBeVisible();
     await expect.element(menu).not.toBeInTheDocument();
+    expect(document.documentElement.scrollWidth, "a long URL wraps").toBeLessThanOrEqual(PHONE[0]);
   });
 
   test("a swipe to the right opens the menu", async () => {
