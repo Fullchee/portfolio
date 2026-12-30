@@ -4,6 +4,10 @@
 # Older mise skips mise.lock's checksums under --locked.
 min_version = "2026.11.0"
 
+# Plain `mise install` uses mise.lock as is, and fails when a tool is missing from it.
+[tool_config]
+locked = true
+
 [tools]
 node = "26.15.1"
 bun = "1.5.0"
