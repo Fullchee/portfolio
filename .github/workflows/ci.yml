@@ -51,8 +51,6 @@ jobs:
       # Each check runs even when an earlier one fails, so one run shows every failure.
       - run: bun run lint
         if: ${{ !cancelled() }}
-      - run: bun run typecheck
-        if: ${{ !cancelled() }}
       - run: bun run test
         if: ${{ !cancelled() }}
       - run: bun run fallow

@@ -7,8 +7,8 @@ import {
   RouterProvider,
 } from "@tanstack/react-router";
 import { labelContrast, swipe } from "groundwork/testing";
-import { afterEach, beforeEach, describe, expect, test } from "vitest";
-import { cdp, page, userEvent } from "vitest/browser";
+import { afterEach, beforeEach, describe, expect, test } from "vite-plus/test";
+import { cdp, page, userEvent } from "vite-plus/test/browser";
 import { render } from "vitest-browser-react";
 import { ProjectOverview } from "#components/project/ProjectOverview";
 import { SiteFrame } from "#components/SiteFrame";

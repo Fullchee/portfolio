@@ -8,7 +8,7 @@ pre-commit:
     # Formats the staged files and stages the result, so a commit never fails on style alone.
     format:
       glob: "*.{js,cjs,mjs,jsx,ts,tsx,json,jsonc,md,yml,yaml,css,toml}"
-      run: bunx oxfmt --no-error-on-unmatched-pattern {staged_files}
+      run: bunx vp fmt --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true
     shfmt:
       glob: "*.sh"
@@ -22,7 +22,7 @@ pre-commit:
       run: shellcheck {staged_files}
     typecheck:
       glob: "*.{ts,tsx}"
-      run: bun run typecheck
+      run: bunx vp check --no-fmt --no-lint
 
 commit-msg:
   commands:
@@ -33,9 +33,9 @@ commit-msg:
 pre-push:
   commands:
     # Type-aware with JS plugins, so it runs here rather than on every commit.
-    oxlint:
+    lint:
       glob: "*.{js,cjs,mjs,jsx,ts,tsx}"
-      run: bunx oxlint --deny-warnings {push_files}
+      run: bunx vp lint --deny-warnings {push_files}
     stylelint:
       glob: "*.css"
       run: bunx stylelint --allow-empty-input {push_files}

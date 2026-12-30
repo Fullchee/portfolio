@@ -3,7 +3,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { describe, type TestContext, test } from "node:test";
+import { describe, type TestContext, test } from "vite-plus/test";
 
 const script = path.join(import.meta.dirname, "prune-worktrees.sh");
 
@@ -40,7 +40,9 @@ const commitFile = (cwd: string, name: string, env: Record<string, string> = {})
 /** WHY: a fake `gh` prints MERGED_PRS in place of GitHub. */
 const makeRepo = (t: TestContext) => {
   const root = mkdtempSync(path.join(tmpdir(), "prune-worktrees-"));
-  t.after(() => rmSync(root, { recursive: true, force: true }));
+  t.onTestFinished(() => {
+    rmSync(root, { recursive: true, force: true });
+  });
   const mergedPrs = path.join(root, "merged-prs.tsv");
   const bin = path.join(root, "bin");
   mkdirSync(bin);

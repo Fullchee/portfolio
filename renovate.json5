@@ -9,9 +9,9 @@
   platformAutomerge: false,
 
   packageRules: [
-    // TS 7 runs `tsc`, while the lint plugins need TS 6's API: both are aliases (AGENTS.md). depName is the package.json key, packageName the alias target.
+    // The lint plugins need TS 6's API, so `typescript` is an alias (AGENTS.md). depName is the package.json key, packageName the alias target.
     {
-      matchDepNames: ["typescript", "@typescript/native"],
+      matchDepNames: ["typescript"],
       enabled: false,
     },
     {
@@ -28,9 +28,16 @@
       automerge: true,
     },
     {
-      matchPackageNames: ["oxlint", "oxlint-tsgolint", "@oxlint/plugins", "oxfmt"],
-      groupName: "oxc tooling",
-      automerge: true,
+      // They must match the versions vite-plus bundles (scripts/repo-config.test.ts), so a person sets them together.
+      matchPackageNames: [
+        "vite-plus",
+        "vite",
+        "@voidzero-dev/vite-plus-core",
+        "@oxlint/plugins",
+        "@vitest/browser-playwright",
+      ],
+      groupName: "vite-plus",
+      automerge: false,
     },
     {
       matchPackageNames: [

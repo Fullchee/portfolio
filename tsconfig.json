@@ -4,6 +4,7 @@
     "lib": ["dom", "dom.iterable", "esnext"],
     "module": "preserve", // because Vite bundles
     "noEmit": true,
+    "allowImportingTsExtensions": true, // Oxlint loads vite.config.ts through Node, which needs the extension
     "skipLibCheck": true, // skip checking `.d.ts`, (skips all node_modules)
     "strict": true,
     "target": "ES2022",

@@ -2,7 +2,7 @@
 import { spawnSync } from "node:child_process";
 
 /** CI's order. */
-const STEPS = ["lint", "typecheck", "test", "fallow", "build"];
+const STEPS = ["lint", "test", "fallow", "build"];
 
 interface StepResult {
   ok: boolean;

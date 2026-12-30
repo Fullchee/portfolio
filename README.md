@@ -21,17 +21,18 @@ Inspired by
 
 ## Scripts
 
-| Command                       | What it does                |
-| ----------------------------- | --------------------------- |
-| `bun dev`                     | Start the dev server        |
-| `bun run build` / `bun start` | Production build / serve it |
-| `bun lint`                    | Run oxlint                  |
-| `bun format`                  | Run oxfmt                   |
-| `bun typecheck`               | Run `tsc --noEmit`          |
+| Command                       | What it does                 |
+| ----------------------------- | ---------------------------- |
+| `bun dev`                     | Start the dev server         |
+| `bun run build` / `bun start` | Production build / serve it  |
+| `bun run check`               | Run every check that CI runs |
+| `bun run lint`                | Check format, lint and types |
+| `bun run format`              | Format every file            |
+| `bun run test`                | Run the tests                |
 
 ## Git hooks
 
-Lefthook runs on commit: oxlint and oxfmt, type check, a fallow audit and commitlint.
+Lefthook formats, type-checks and runs commitlint on commit. It lints and runs fallow on push.
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/).
 
 ## Routing

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prepare a fresh git worktree so lint, typecheck and tests pass; safe to re-run.
+# Prepare a fresh git worktree so lint and tests pass; safe to re-run.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."

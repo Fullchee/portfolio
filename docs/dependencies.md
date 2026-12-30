@@ -15,8 +15,8 @@
   - write pages like `/uses` in MDX
 - @sentry/vite-plugin
   - uploads source maps on `bun run deploy`
-- oxlint, oxfmt
-  - lint and format
+- vite-plus
+  - dev server, build, format, lint, type checks and tests. The `vite` override, `@oxlint/plugins` and `@vitest/browser-playwright` must match the versions it uses.
 - backlog.md
   - task tracker CLI for `backlog/`
 - lefthook, commitlint

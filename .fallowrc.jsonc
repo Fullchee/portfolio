@@ -14,6 +14,12 @@
   "ignoreDependencies": [
     // Imported only by the vendored anti-slop plugin, which is ignored above
     "@oxlint/plugins",
+    // tools/oxlint/config.ts names these as strings, which Oxlint loads
+    "@eslint-react/eslint-plugin",
+    "@shadcn/lint",
+    "eslint-plugin-regexp",
+    "eslint-plugin-sonarjs",
+    "eslint-plugin-unicorn",
   ],
   // Strict: every warn-by-default rule fails, plus the opt-in checks.
   "rules": {

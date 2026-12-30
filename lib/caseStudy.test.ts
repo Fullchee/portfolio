@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { globSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vite-plus/test";
 
 import {
   caseStudies,
