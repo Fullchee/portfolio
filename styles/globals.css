@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "groundwork/styles.css";
 
 @plugin "@tailwindcss/typography";
 
@@ -62,21 +63,42 @@
   --color-brand-500: #3b82f6;
   --color-brand-600: #2563eb;
   --color-brand-700: #1d4ed8;
-  --color-page: #fff;
-  --color-ink: #000;
-  --color-muted: #6b7280;
   --color-surface: var(--color-brand-50);
+
+  /* The names that groundwork's components read. */
+  --color-background: #fff;
+  --color-foreground: #000;
   --color-card: #fff;
+  --color-popover: var(--color-card);
+  --color-popover-foreground: var(--color-foreground);
+  --color-primary: var(--color-brand-600);
+  --color-primary-foreground: #fff;
+  --color-accent: var(--color-brand-50);
+  --color-muted-foreground: #6b7280;
+  --color-destructive: #b91c1c;
+  --color-border: #d1d5db;
+  --color-input: var(--color-brand-600);
+  --color-ring: var(--color-brand-500);
   --color-link-hover: var(--color-brand-600);
+}
+
+:root {
+  --gw-title-font: var(--font-display);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-page: #0b1120;
-    --color-ink: #e5e7eb;
-    --color-muted: #9ca3af;
     --color-surface: #13203a;
+    --color-background: #0b1120;
+    --color-foreground: #e5e7eb;
     --color-card: #111a2e;
+    --color-primary: var(--color-brand-400);
+    --color-primary-foreground: #0b1120;
+    --color-accent: #1b2b4b;
+    --color-muted-foreground: #9ca3af;
+    --color-destructive: #fca5a5;
+    --color-border: #334155;
+    --color-input: var(--color-brand-400);
     --color-link-hover: var(--color-brand-400);
 
     color-scheme: dark;
@@ -175,7 +197,7 @@
   }
 
   ol li::marker {
-    color: var(--color-muted);
+    color: var(--color-muted-foreground);
     padding-right: 4px;
   }
 
@@ -222,14 +244,6 @@
 }
 
 @layer components {
-  .primary-button {
-    @apply rounded-md bg-brand-600 px-6 py-3 text-center text-white;
-  }
-
-  .secondary-button {
-    @apply rounded-md border border-brand-600 px-6 py-3 text-center text-brand-600;
-  }
-
   @media (prefers-reduced-motion: no-preference) {
     .ease-in > * {
       animation: 0.5s ease-in 0s 1 forwards loading-down;
@@ -253,11 +267,11 @@
   }
 
   .page-fade-top {
-    background: linear-gradient(to bottom, var(--color-page), transparent);
+    background: linear-gradient(to bottom, var(--color-background), transparent);
   }
 
   .page-fade-bottom {
-    background: linear-gradient(to top, var(--color-page), transparent);
+    background: linear-gradient(to top, var(--color-background), transparent);
   }
 
   .responsive-skills {

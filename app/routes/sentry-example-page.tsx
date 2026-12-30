@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { diagnoseSdkConnectivity, logger, startSpan } from "@sentry/react";
+import { Button } from "groundwork/ui";
 import { useEffect, useState } from "react";
 
 class SentryExampleFrontendError extends Error {
@@ -25,7 +26,7 @@ async function throwSampleError(onBackendError: () => void) {
 
 function Status({ hasSentError, isConnected }: { hasSentError: boolean; isConnected: boolean }) {
   if (hasSentError) {
-    return <p className="rounded-lg bg-brand-50 px-4 py-3 text-ink">Error sent to Sentry.</p>;
+    return <p className="rounded-lg bg-surface px-4 py-3 text-foreground">Error sent to Sentry.</p>;
   }
 
   if (isConnected) {
@@ -33,7 +34,7 @@ function Status({ hasSentError, isConnected }: { hasSentError: boolean; isConnec
   }
 
   return (
-    <p className="max-w-lg rounded-lg border border-brand-700 bg-surface px-4 py-3 text-center text-ink">
+    <p className="max-w-lg rounded-lg border border-brand-700 bg-surface px-4 py-3 text-center text-foreground">
       It looks like network requests to Sentry are being blocked, which will prevent errors from
       being captured. Try disabling your ad-blocker to complete the test.
     </p>
@@ -74,14 +75,12 @@ function Page() {
         .
       </p>
 
-      <button
-        type="button"
-        className="rounded-lg bg-brand-600 px-4 py-3 font-bold text-white disabled:cursor-not-allowed disabled:opacity-60"
+      <Button
         onClick={() => void throwSampleError(() => setHasSentError(true))}
         disabled={!isConnected}
       >
         Throw Sample Error
-      </button>
+      </Button>
 
       <Status hasSentError={hasSentError} isConnected={isConnected} />
     </main>

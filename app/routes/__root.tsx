@@ -11,8 +11,7 @@ import { useEffect, type ReactNode } from "react";
 import comfortaaUrl from "#app/fonts/Comfortaa.woff2?url";
 import interUrl from "#app/fonts/Inter.woff2?url";
 import majorMonoDisplayUrl from "#app/fonts/MajorMonoDisplay.woff2?url";
-import { Footer } from "#components/footer";
-import { Header } from "#components/header";
+import { SiteFrame } from "#components/SiteFrame";
 import stylesUrl from "#styles/globals.css?url";
 
 const touchIconSizes = [
@@ -73,12 +72,8 @@ function RootDocument({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      <body className="bg-page text-ink">
-        <Header />
-        <div className="mx-auto min-h-screen max-w-6xl px-6 pt-8 md:px-24">
-          <main>{children}</main>
-        </div>
-        <Footer />
+      <body className="bg-background text-foreground">
+        <SiteFrame>{children}</SiteFrame>
         <Scripts />
       </body>
     </html>

@@ -45,6 +45,8 @@ jobs:
       - if: steps.node-modules.outputs.cache-hit != 'true'
         run: bun install --frozen-lockfile
 
+      - run: bunx playwright install --with-deps --only-shell chromium
+
       # `bun run check` runs these same steps; separate steps keep each one's pass or fail visible in the Actions UI.
       # Each check runs even when an earlier one fails, so one run shows every failure.
       - run: bun run lint

@@ -16,3 +16,6 @@ fi
 
 # Lefthook's post-checkout hook has usually installed already; this skips in that case.
 scripts/install-if-lock-changed.sh
+
+# The browser that the component tests use.
+bunx playwright install --only-shell chromium

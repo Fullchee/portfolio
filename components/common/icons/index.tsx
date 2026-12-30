@@ -45,7 +45,15 @@ type FileIconName = keyof typeof iconFiles;
 
 export type IconName = DrawnIconName | FileIconName;
 
-export const iconCredits = Object.values(drawnIcons).map(({ credit }) => credit);
+/** The menu's own icons, from `components/menu/pages.ts` and groundwork's menu button. */
+const menuIconCredits = ["menu", "house", "folder-code", "wrench", "sparkles", "file-text"].map(
+  (name) => lucide(name),
+);
+
+export const iconCredits = [
+  ...Object.values(drawnIcons).map(({ credit }) => credit),
+  ...menuIconCredits,
+];
 
 const isDrawn = (icon: IconName): icon is DrawnIconName => Object.hasOwn(drawnIcons, icon);
 

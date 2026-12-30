@@ -12,4 +12,5 @@ fi
 # Named tools only: --locked fails on global tools, which mise.lock doesn't list.
 mise install --locked node bun shellcheck shfmt
 mise exec -- bun install
+mise exec -- bunx playwright install --only-shell chromium
 mise exec -- bun run install-precommit

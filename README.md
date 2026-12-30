@@ -41,7 +41,7 @@ Each file in `app/routes/` is a route, and `app/routes/__root.tsx` is the shared
 - `/` home
 - `/project` and `/project/<name>` project case studies
 - `/role/<name>` role case studies
-- `/uses` and `/llm/<name>` (MDX)
+- `/uses`, `/ai` and `/llm/<name>` (MDX)
 - `/attributions`
 
 ## Deploy
@@ -60,4 +60,5 @@ Open work lives in `backlog/tasks/`. Run `bun run backlog browser` to see the bo
 
 - [Dependencies](docs/dependencies.md): why each package is here.
 - [Why TanStack Start and Cloudflare](docs/adr/0001-tanstack-start-on-cloudflare.md)
+- [Why buttons and the menu come from groundwork](docs/adr/0002-shared-shapes-from-groundwork.md)
 - [Previous portfolios](docs/previous-portfolios.md): the 2019 and 2020 sites.

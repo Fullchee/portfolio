@@ -21,12 +21,14 @@ Commit messages must follow Conventional Commits.
 ## Checks
 
 - **Before pushing**: run `bun run check`. It runs CI's steps in order: `lint` (oxfmt, Oxlint, Stylelint, shellcheck and shfmt), `typecheck`, `test`, `fallow` and `build`.
+- **Tests**: Vitest runs each `components/**/*.test.tsx` in Chromium. The Node test runner runs each `.test.ts`.
+- **Buttons, menu and colors**: read `docs/adr/0002-shared-shapes-from-groundwork.md` before you change one. Change a shape in groundwork, never here.
 - **Tool versions**: Node, Bun, shellcheck and shfmt live only in `mise.toml`. After changing one, run `mise lock --platform linux-x64,macos-arm64`; CI installs with `--locked`.
 - **Oxlint** is the only linter, type-aware through `oxlint-tsgolint`. Its rules come from journal's `.oxlintrc.json`; port a rule change between the two repos. JS plugins get no type information, so leave out any plugin rule that needs it.
 - **TypeScript**: `tsc` is TS 7 from `@typescript/native`; the `typescript` package stays the TS 6 alias the lint plugins need (`scripts/repo-config.test.ts` guards it).
 - **Anti-slop**: `tools/oxlint/anti-slop/` is vendored; update it with `/install-anti-slop`, never by hand.
 - **Fallow** has no baseline: fix each finding. It runs only `dead-code` and `dupes`; health scores without coverage are estimates.
-- **Worktrees**: create them with `git worktree add -b <branch> ../portfolio.<branch> origin/main`, then run `scripts/setup-worktree.sh` there. It copies `CLAUDE.local.md` and `.env*`, then installs packages.
+- **Worktrees**: create them with `git worktree add -b <branch> ../portfolio.<branch> origin/main`, then run `scripts/setup-worktree.sh` there. It copies `CLAUDE.local.md` and `.env*`, then installs packages and the test browser.
 - **Shared setup files**: `scripts/install-if-lock-changed.sh` and `.claude/hooks/format-edited-file.sh` come from `~/personal-projects/journal`. Edit them there, then run its `scripts/sync-shared-setup.sh` with this repo's path.
 
 ## Lessons log

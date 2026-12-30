@@ -22,12 +22,12 @@ A team force multiplier: a full-stack developer who makes the whole team faster 
 
 - Current role: full-stack developer at Citylitics. The home intro and case studies still name Forma.ai as current and must be updated.
 - Visitors arrive from a résumé, LinkedIn or a shared link, often on a phone.
-- Reference pages (`/uses`, `/llm/tooling`, `/llm/code-review`) double as evidence of opinionated tooling practice.
+- Reference pages (`/uses`, `/ai`, `/llm/code-review`) double as evidence of opinionated tooling practice.
 
 ## Capabilities and Constraints
 
 - TanStack Start, Tailwind CSS 4, TypeScript, MDX; hosted on Cloudflare Workers.
-- Routes: `/` home, `/project` and `/project/<slug>` case studies, `/uses`, `/llm/*`, `/attributions`.
+- Routes: `/` home, `/project` and `/project/<slug>` case studies, `/uses`, `/ai`, `/llm/*`, `/attributions`.
 - Project records live in `lib/projects.ts`; terms are defined in `CONTEXT.md` (Project, Case study, Skill).
 - Dark mode is required.
 
@@ -41,7 +41,7 @@ A team force multiplier: a full-stack developer who makes the whole team faster 
 - Docs-as-code: built Forma's internal MkDocs site alone, 30k+ words; public notes at fullcheezhang.com.
 - Teaching: led a monthly Dev Article Club at Forma; top contributor to TIL Slack channels.
 - Case studies: Forma, IBM, Toronto water monitor, Hong Fa Granite, Reminders, Batch calendar events (`lib/projects.ts`).
-- Tooling pages: `/uses`, `/llm/tooling`, `/llm/code-review`.
+- Tooling pages: `/uses`, `/ai`, `/llm/code-review`.
 - Absent: Citylitics case study, testimonials, metrics on team impact. Do not invent them.
 
 ## Product Principles

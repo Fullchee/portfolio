@@ -1,3 +1,4 @@
+import { Button } from "groundwork/ui";
 import { Icon } from "#components/common/icons";
 import { useClickSound, useSoundEnabled } from "#components/sound/useClickSound";
 import { setSoundEnabled } from "#lib/soundPreference";
@@ -13,16 +14,16 @@ export const SoundToggle = () => {
   const nextSound = soundEnabled ? disableSound : enableSound;
 
   return (
-    <button
-      type="button"
+    <Button
+      variant="ghost"
+      size="icon"
       aria-label={soundEnabled ? "Disable sounds" : "Enable sounds"}
       title={soundEnabled ? "Disable sounds" : "Enable sounds"}
-      className="mx-3 cursor-pointer text-xl"
       onPointerDown={nextSound.press}
       onPointerUp={nextSound.release}
       onClick={() => setSoundEnabled(localStorage, !soundEnabled)}
     >
       <Icon icon={soundEnabled ? "volume-on" : "volume-off"} />
-    </button>
+    </Button>
   );
 };

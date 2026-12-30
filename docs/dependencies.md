@@ -4,6 +4,8 @@
   - the framework, shared with the other apps ([ADR 0001](adr/0001-tanstack-start-on-cloudflare.md))
 - @sentry/react, @sentry/cloudflare
   - error reports from the browser and the Worker
+- groundwork
+  - the buttons and the phone menu, shared with the other apps ([ADR 0002](adr/0002-shared-shapes-from-groundwork.md)). It needs @base-ui/react, class-variance-authority, clsx and tailwind-merge.
 
 ## Dev dependencies
 

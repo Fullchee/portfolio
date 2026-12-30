@@ -44,7 +44,7 @@ export const AboutMe = () => {
             <Link to="/uses">The tools I use</Link>
           </li>
           <li>
-            <Link to="/ai">My LLM tooling</Link>
+            <Link to="/ai">How I use AI</Link>
           </li>
         </ul>
       </article>
