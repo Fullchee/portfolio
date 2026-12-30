@@ -1,13 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import Content from "#app/content/llm-tooling.mdx";
+import Content from "#app/content/ai.mdx";
 import { pageHead } from "#lib/metadata";
 
-export const Route = createFileRoute("/llm/tooling")({
+export const Route = createFileRoute("/ai")({
   head: () =>
     pageHead({
       title: "LLM Tooling",
       description: "AI models and dev tools I use or dropped, and why",
-      path: "/llm/tooling",
+      path: "/ai",
     }),
   component: () => <Content />,
 });

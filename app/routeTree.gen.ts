@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AiRouteImport } from './routes/ai'
 import { Route as AttributionsRouteImport } from './routes/attributions'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as MdxExampleRouteImport } from './routes/mdx-example'
@@ -18,7 +19,6 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as UsesRouteImport } from './routes/uses'
 import { Route as ApiSentryExampleApiRouteImport } from './routes/api/sentry-example-api'
 import { Route as LlmCodeReviewRouteImport } from './routes/llm/code-review'
-import { Route as LlmToolingRouteImport } from './routes/llm/tooling'
 import { Route as ProjectIndexRouteImport } from './routes/project/index'
 import { Route as ProjectBatchCalendarEventsRouteImport } from './routes/project/batch-calendar-events'
 import { Route as ProjectHongFaGraniteRouteImport } from './routes/project/hong-fa-granite'
@@ -30,6 +30,11 @@ import { Route as RoleIbmRouteImport } from './routes/role/ibm'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiRoute = AiRouteImport.update({
+  id: '/ai',
+  path: '/ai',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AttributionsRoute = AttributionsRouteImport.update({
@@ -72,11 +77,6 @@ const LlmCodeReviewRoute = LlmCodeReviewRouteImport.update({
   path: '/llm/code-review',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LlmToolingRoute = LlmToolingRouteImport.update({
-  id: '/llm/tooling',
-  path: '/llm/tooling',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ProjectIndexRoute = ProjectIndexRouteImport.update({
   id: '/project/',
   path: '/project/',
@@ -117,6 +117,7 @@ const RoleIbmRoute = RoleIbmRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ai': typeof AiRoute
   '/attributions': typeof AttributionsRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/mdx-example': typeof MdxExampleRoute
@@ -125,7 +126,6 @@ export interface FileRoutesByFullPath {
   '/uses': typeof UsesRoute
   '/api/sentry-example-api': typeof ApiSentryExampleApiRoute
   '/llm/code-review': typeof LlmCodeReviewRoute
-  '/llm/tooling': typeof LlmToolingRoute
   '/project/batch-calendar-events': typeof ProjectBatchCalendarEventsRoute
   '/project/hong-fa-granite': typeof ProjectHongFaGraniteRoute
   '/project/reminders': typeof ProjectRemindersRoute
@@ -136,6 +136,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ai': typeof AiRoute
   '/attributions': typeof AttributionsRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/mdx-example': typeof MdxExampleRoute
@@ -144,7 +145,6 @@ export interface FileRoutesByTo {
   '/uses': typeof UsesRoute
   '/api/sentry-example-api': typeof ApiSentryExampleApiRoute
   '/llm/code-review': typeof LlmCodeReviewRoute
-  '/llm/tooling': typeof LlmToolingRoute
   '/project/batch-calendar-events': typeof ProjectBatchCalendarEventsRoute
   '/project/hong-fa-granite': typeof ProjectHongFaGraniteRoute
   '/project/reminders': typeof ProjectRemindersRoute
@@ -156,6 +156,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ai': typeof AiRoute
   '/attributions': typeof AttributionsRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/mdx-example': typeof MdxExampleRoute
@@ -164,7 +165,6 @@ export interface FileRoutesById {
   '/uses': typeof UsesRoute
   '/api/sentry-example-api': typeof ApiSentryExampleApiRoute
   '/llm/code-review': typeof LlmCodeReviewRoute
-  '/llm/tooling': typeof LlmToolingRoute
   '/project/batch-calendar-events': typeof ProjectBatchCalendarEventsRoute
   '/project/hong-fa-granite': typeof ProjectHongFaGraniteRoute
   '/project/reminders': typeof ProjectRemindersRoute
@@ -177,6 +177,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/ai'
     | '/attributions'
     | '/llms.txt'
     | '/mdx-example'
@@ -185,7 +186,6 @@ export interface FileRouteTypes {
     | '/uses'
     | '/api/sentry-example-api'
     | '/llm/code-review'
-    | '/llm/tooling'
     | '/project/batch-calendar-events'
     | '/project/hong-fa-granite'
     | '/project/reminders'
@@ -196,6 +196,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/ai'
     | '/attributions'
     | '/llms.txt'
     | '/mdx-example'
@@ -204,7 +205,6 @@ export interface FileRouteTypes {
     | '/uses'
     | '/api/sentry-example-api'
     | '/llm/code-review'
-    | '/llm/tooling'
     | '/project/batch-calendar-events'
     | '/project/hong-fa-granite'
     | '/project/reminders'
@@ -215,6 +215,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/ai'
     | '/attributions'
     | '/llms.txt'
     | '/mdx-example'
@@ -223,7 +224,6 @@ export interface FileRouteTypes {
     | '/uses'
     | '/api/sentry-example-api'
     | '/llm/code-review'
-    | '/llm/tooling'
     | '/project/batch-calendar-events'
     | '/project/hong-fa-granite'
     | '/project/reminders'
@@ -235,6 +235,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AiRoute: typeof AiRoute
   AttributionsRoute: typeof AttributionsRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   MdxExampleRoute: typeof MdxExampleRoute
@@ -243,7 +244,6 @@ export interface RootRouteChildren {
   UsesRoute: typeof UsesRoute
   ApiSentryExampleApiRoute: typeof ApiSentryExampleApiRoute
   LlmCodeReviewRoute: typeof LlmCodeReviewRoute
-  LlmToolingRoute: typeof LlmToolingRoute
   ProjectBatchCalendarEventsRoute: typeof ProjectBatchCalendarEventsRoute
   ProjectHongFaGraniteRoute: typeof ProjectHongFaGraniteRoute
   ProjectRemindersRoute: typeof ProjectRemindersRoute
@@ -260,6 +260,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai': {
+      id: '/ai'
+      path: '/ai'
+      fullPath: '/ai'
+      preLoaderRoute: typeof AiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/attributions': {
@@ -318,13 +325,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LlmCodeReviewRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/llm/tooling': {
-      id: '/llm/tooling'
-      path: '/llm/tooling'
-      fullPath: '/llm/tooling'
-      preLoaderRoute: typeof LlmToolingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/project/': {
       id: '/project/'
       path: '/project'
@@ -379,6 +379,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AiRoute: AiRoute,
   AttributionsRoute: AttributionsRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   MdxExampleRoute: MdxExampleRoute,
@@ -387,7 +388,6 @@ const rootRouteChildren: RootRouteChildren = {
   UsesRoute: UsesRoute,
   ApiSentryExampleApiRoute: ApiSentryExampleApiRoute,
   LlmCodeReviewRoute: LlmCodeReviewRoute,
-  LlmToolingRoute: LlmToolingRoute,
   ProjectBatchCalendarEventsRoute: ProjectBatchCalendarEventsRoute,
   ProjectHongFaGraniteRoute: ProjectHongFaGraniteRoute,
   ProjectRemindersRoute: ProjectRemindersRoute,

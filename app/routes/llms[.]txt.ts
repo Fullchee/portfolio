@@ -25,7 +25,7 @@ ${caseStudyLinks("project")}
 
 ## Writing
 
-- [LLM tooling](${siteBaseUrl}/llm/tooling): AI models and dev tools I use or dropped, and why
+- [LLM tooling](${siteBaseUrl}/ai): AI models and dev tools I use or dropped, and why
 - [LLM code review](${siteBaseUrl}/llm/code-review): tools for reviewing AI-written plans, diagrams and UI
 
 ## Contact

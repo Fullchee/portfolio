@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { caseStudies, caseStudyUrl } from "#lib/caseStudy";
 import { siteBaseUrl } from "#lib/metadata";
 
-const staticPaths = ["/", "/project", "/llm/tooling", "/llm/code-review", "/uses", "/attributions"];
+const staticPaths = ["/", "/project", "/ai", "/llm/code-review", "/uses", "/attributions"];
 
 const sitemap = () => {
   const paths = [...staticPaths, ...caseStudies.map((caseStudy) => caseStudyUrl(caseStudy))];
