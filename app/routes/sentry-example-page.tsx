@@ -1,6 +1,5 @@
-"use client";
-
-import { diagnoseSdkConnectivity, logger, startSpan } from "@sentry/nextjs";
+import { createFileRoute } from "@tanstack/react-router";
+import { diagnoseSdkConnectivity, logger, startSpan } from "@sentry/react";
 import { useEffect, useState } from "react";
 
 class SentryExampleFrontendError extends Error {
@@ -41,7 +40,9 @@ function Status({ hasSentError, isConnected }: { hasSentError: boolean; isConnec
   );
 }
 
-export default function Page() {
+export const Route = createFileRoute("/sentry-example-page")({ component: Page });
+
+function Page() {
   const [hasSentError, setHasSentError] = useState(false);
   const [isConnected, setIsConnected] = useState(true);
 

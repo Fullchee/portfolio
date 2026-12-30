@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Image } from "#components/common/Image";
 import type { ReactNode } from "react";
 import { Database, ExternalLink, GitBranch, Volume2, VolumeX } from "lucide-react";
 import { iconFiles, iconFilesDirectory } from "#components/common/icons/files";

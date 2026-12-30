@@ -1,18 +1,18 @@
 # Dependencies
 
-- next
-  - [the react docs](https://react.dev/learn/start-a-new-react-project) recommend a framework and Next can do all the things (but I just need a static site)
-- @next/mdx
-  - write pages like `/uses` in MDX
-- @vercel/analytics, @vercel/speed-insights
-  - traffic and performance metrics on Vercel
+- @tanstack/react-start, @tanstack/react-router
+  - the framework, shared with the other apps ([ADR 0001](adr/0001-tanstack-start-on-cloudflare.md))
+- @sentry/react, @sentry/cloudflare
+  - error reports from the browser and the Worker
 
 ## Dev dependencies
 
-- sharp
-  - convert large images to smaller web friendly images of varying dimensions
-  - Cloudinary images are still allowed in `next.config.mjs`
-  - [Used for production builds](https://nextjs.org/docs/messages/sharp-missing-in-production)
+- @cloudflare/vite-plugin, wrangler
+  - build for and deploy to Cloudflare Workers
+- @mdx-js/rollup
+  - write pages like `/uses` in MDX
+- @sentry/vite-plugin
+  - uploads source maps on `bun run deploy`
 - oxlint, oxfmt
   - lint and format
 - backlog.md

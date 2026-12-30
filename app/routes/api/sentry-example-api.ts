@@ -1,5 +1,5 @@
-import * as Sentry from "@sentry/nextjs";
-import { connection } from "next/server";
+import { logger } from "@sentry/cloudflare";
+import { createFileRoute } from "@tanstack/react-router";
 
 class SentryExampleAPIError extends Error {
   constructor(message: string | undefined) {
@@ -9,11 +9,15 @@ class SentryExampleAPIError extends Error {
 }
 
 /** A faulty API route to test Sentry's error monitoring. */
-export async function GET() {
-  // Opt out of prerendering so the error is thrown at request time
-  await connection();
-  Sentry.logger.info("Sentry example API called");
-  throw new SentryExampleAPIError(
-    "This error is raised on the backend called by the example page.",
-  );
-}
+export const Route = createFileRoute("/api/sentry-example-api")({
+  server: {
+    handlers: {
+      GET: () => {
+        logger.info("Sentry example API called");
+        throw new SentryExampleAPIError(
+          "This error is raised on the backend called by the example page.",
+        );
+      },
+    },
+  },
+});

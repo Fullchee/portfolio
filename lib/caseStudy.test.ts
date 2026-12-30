@@ -5,20 +5,21 @@ import { test } from "node:test";
 import {
   caseStudies,
   caseStudiesOf,
-  caseStudyMetadata,
+  caseStudyHead,
   caseStudyUrl,
   getCaseStudy,
-  type CaseStudyImage,
+  type CaseStudy,
 } from "#lib/caseStudy";
+import { siteBaseUrl } from "#lib/metadata";
 
 const byText = (left: string, right: string) => left.localeCompare(right);
 
 const urls = caseStudies.map((caseStudy) => caseStudyUrl(caseStudy));
 
 test("every Case study has a page, and every Case study page has an entry", () => {
-  const pageUrls = globSync("app/{project,role}/*/page.tsx").map(
-    (page) => `/${page.replace(/^app\//, "").replace(/\/page\.tsx$/, "")}`,
-  );
+  const pageUrls = globSync("app/routes/{project,role}/*.tsx")
+    .map((page) => page.replace(/^app\/routes/, "").replace(/\.tsx$/, ""))
+    .filter((url) => !url.endsWith("/index"));
 
   assert.deepEqual(urls.toSorted(byText), pageUrls.toSorted(byText));
 });
@@ -43,17 +44,17 @@ test("caseStudyUrl prefixes the slug with the kind", () => {
   assert.equal(caseStudyUrl(getCaseStudy("project", "reminders")), "/project/reminders");
 });
 
-const openGraphImages = ({ path, width, height, alt }: CaseStudyImage) => [
-  { url: path, width, height, alt },
-];
+const socialImageUrl = (caseStudy: CaseStudy) =>
+  caseStudyHead(caseStudy).meta.find((tag) => "property" in tag && tag.property === "og:image")
+    ?.content;
 
-test("the og image prefers ogImage, then a Project's hero, then the card image", () => {
+test("the social image prefers ogImage, then a Project's hero, then the card image", () => {
   const ibm = getCaseStudy("role", "ibm");
   const forma = getCaseStudy("role", "forma");
   const water = getCaseStudy("project", "toronto-water-monitor");
 
   assert.ok(ibm.ogImage && water.hero);
-  assert.deepEqual(caseStudyMetadata(ibm).openGraph?.images, openGraphImages(ibm.ogImage));
-  assert.deepEqual(caseStudyMetadata(water).openGraph?.images, openGraphImages(water.hero));
-  assert.deepEqual(caseStudyMetadata(forma).openGraph?.images, openGraphImages(forma.image));
+  assert.equal(socialImageUrl(ibm), `${siteBaseUrl}${ibm.ogImage.path}`);
+  assert.equal(socialImageUrl(water), water.hero.path);
+  assert.equal(socialImageUrl(forma), `${siteBaseUrl}${forma.image.path}`);
 });

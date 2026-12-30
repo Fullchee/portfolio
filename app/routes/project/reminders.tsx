@@ -1,12 +1,16 @@
-import Image from "next/image";
+import { createFileRoute } from "@tanstack/react-router";
+import { Image } from "#components/common/Image";
 import { ProjectPage } from "#components/project/ProjectPage";
-import { caseStudyMetadata, getCaseStudy } from "#lib/caseStudy";
+import { caseStudyHead, getCaseStudy } from "#lib/caseStudy";
 
 const project = getCaseStudy("project", "reminders");
 
-export const metadata = caseStudyMetadata(project);
+export const Route = createFileRoute("/project/reminders")({
+  head: () => caseStudyHead(project),
+  component: RemindersPage,
+});
 
-export default function RemindersPage() {
+function RemindersPage() {
   return (
     <ProjectPage project={project}>
       <h2>Why</h2>

@@ -1,12 +1,6 @@
-import Image from "next/image";
-import Link from "next/link";
-import {
-  caseStudiesOf,
-  caseStudyImageProps,
-  caseStudyUrl,
-  type CaseStudy,
-  type CaseStudyKind,
-} from "#lib/caseStudy";
+import { Image } from "#components/common/Image";
+import { Link } from "@tanstack/react-router";
+import { caseStudiesOf, caseStudyUrl, type CaseStudy, type CaseStudyKind } from "#lib/caseStudy";
 
 const linkLabels: Record<CaseStudyKind, string> = {
   project: "View project",
@@ -14,12 +8,14 @@ const linkLabels: Record<CaseStudyKind, string> = {
 };
 
 const CaseStudyCard = ({ caseStudy }: { caseStudy: CaseStudy }) => {
+  const { path, alt, width, height } = caseStudy.image;
+
   return (
     <Link
-      href={caseStudyUrl(caseStudy)}
+      to={caseStudyUrl(caseStudy)}
       className="group transform bg-card no-underline shadow-md duration-300 hover:text-current hover:shadow-xl focus:text-current focus:shadow-xl motion-safe:hover:scale-105 motion-safe:focus:scale-105 dark:ring-1 dark:ring-white/10"
     >
-      <Image className="object-cover" {...caseStudyImageProps(caseStudy.image)} />
+      <Image src={path} alt={alt} width={width} height={height} />
       <div className="px-8 pb-8 lg:px-12">
         <h3 className="pt-4 text-xl font-bold">{caseStudy.title}</h3>
         <p className="py-4">{caseStudy.description}</p>

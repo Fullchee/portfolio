@@ -1,12 +1,16 @@
-import Image from "next/image";
+import { createFileRoute } from "@tanstack/react-router";
+import { Image } from "#components/common/Image";
 import { ProjectPage } from "#components/project/ProjectPage";
-import { caseStudyMetadata, getCaseStudy } from "#lib/caseStudy";
+import { caseStudyHead, getCaseStudy } from "#lib/caseStudy";
 
 const project = getCaseStudy("project", "batch-calendar-events");
 
-export const metadata = caseStudyMetadata(project);
+export const Route = createFileRoute("/project/batch-calendar-events")({
+  head: () => caseStudyHead(project),
+  component: BatchCalendarEventsPage,
+});
 
-export default function BatchCalendarEventsPage() {
+function BatchCalendarEventsPage() {
   return (
     <ProjectPage project={project}>
       {/* Why is this project important to you? What inspired it? Why did you choose to build

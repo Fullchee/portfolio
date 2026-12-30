@@ -1,7 +1,6 @@
+import { createFileRoute } from "@tanstack/react-router";
 import { siteBaseUrl } from "#lib/metadata";
 import { caseStudiesOf, caseStudyUrl, type CaseStudyKind } from "#lib/caseStudy";
-
-export const dynamic = "force-static";
 
 const caseStudyLinks = (kind: CaseStudyKind) =>
   caseStudiesOf(kind)
@@ -12,8 +11,7 @@ const caseStudyLinks = (kind: CaseStudyKind) =>
     .join("\n");
 
 /** Lists the site's pages for language models, per https://llmstxt.org/. */
-export function GET() {
-  const body = `# Fullchee Zhang
+const llmsText = () => `# Fullchee Zhang
 
 > Full-stack developer at Citylitics who makes teams faster with docs, tooling and teaching.
 
@@ -42,5 +40,11 @@ ${caseStudyLinks("project")}
 - [Attributions](${siteBaseUrl}/attributions): credits for images and icons
 `;
 
-  return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
-}
+export const Route = createFileRoute("/llms.txt")({
+  server: {
+    handlers: {
+      GET: () =>
+        new Response(llmsText(), { headers: { "Content-Type": "text/plain; charset=utf-8" } }),
+    },
+  },
+});

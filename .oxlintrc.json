@@ -1,12 +1,12 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "ignorePatterns": ["tools/oxlint/anti-slop/**", "next-env.d.ts"],
+  "ignorePatterns": ["tools/oxlint/anti-slop/**", "app/routeTree.gen.ts"],
   "options": {
     // Runs the type-aware typescript/* rules through oxlint-tsgolint.
     "typeAware": true,
     "reportUnusedDisableDirectives": "error"
   },
-  "plugins": ["import", "typescript", "unicorn", "oxc", "react", "nextjs", "jsx-a11y"],
+  "plugins": ["import", "typescript", "unicorn", "oxc", "react", "jsx-a11y"],
   "jsPlugins": [
     "@shadcn/lint",
     {
@@ -45,7 +45,8 @@
     "shadcn/no-arbitrary-values": "error",
     "shadcn/no-inline-styles": "error",
     "shadcn/no-raw-colors": "error",
-    "shadcn/no-restyle": "error",
+    // Image is a plain <img>, so its caller styles it.
+    "shadcn/no-restyle": ["error", { "contracts": [{ "pattern": "Image", "allow": ["*"] }] }],
     "shadcn/no-unknown-classes": "error",
     "shadcn/require-static-classes": "error",
     // Recommended sets of unicorn, sonarjs and regexp, copied from ESLint; type-aware rules stay there.

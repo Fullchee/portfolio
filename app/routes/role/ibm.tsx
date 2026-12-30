@@ -1,13 +1,16 @@
-import Link from "next/link";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { CaseStudySection } from "#components/caseStudy/CaseStudySection";
 import { RolePage } from "#components/role/RolePage";
-import { caseStudyMetadata, getCaseStudy } from "#lib/caseStudy";
+import { caseStudyHead, getCaseStudy } from "#lib/caseStudy";
 
 const role = getCaseStudy("role", "ibm");
 
-export const metadata = caseStudyMetadata(role);
+export const Route = createFileRoute("/role/ibm")({
+  head: () => caseStudyHead(role),
+  component: IBMPage,
+});
 
-export default function IBMPage() {
+function IBMPage() {
   return (
     <RolePage role={role}>
       <p>I was a frontend developer (JavaScript and CSS) at IBM from 2019 to 2021.</p>
@@ -30,7 +33,10 @@ export default function IBMPage() {
       </ul>
       <p>
         If you're curious, you can scroll down to read background info on what kind of{" "}
-        <Link href="/role/ibm#baw-background">Business Automation</Link> work our team does
+        <Link to="/role/ibm" hash="baw-background">
+          Business Automation
+        </Link>{" "}
+        work our team does
       </p>
 
       <h2>Making the developer experience better</h2>

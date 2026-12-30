@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio",
+  "main": "app/server.ts",
+  "compatibility_date": "2026-11-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    // Pages are prerendered to project.html and served at /project.
+    "html_handling": "drop-trailing-slash",
+  },
+  "observability": { "enabled": true },
+}

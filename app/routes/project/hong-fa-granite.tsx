@@ -1,13 +1,16 @@
-import Image from "next/image";
-import Link from "next/link";
+import { Image } from "#components/common/Image";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { ProjectPage } from "#components/project/ProjectPage";
-import { caseStudyMetadata, getCaseStudy } from "#lib/caseStudy";
+import { caseStudyHead, getCaseStudy } from "#lib/caseStudy";
 
 const project = getCaseStudy("project", "hong-fa-granite");
 
-export const metadata = caseStudyMetadata(project);
+export const Route = createFileRoute("/project/hong-fa-granite")({
+  head: () => caseStudyHead(project),
+  component: HongFaGranitePage,
+});
 
-export default function HongFaGranitePage() {
+function HongFaGranitePage() {
   return (
     <ProjectPage project={project}>
       {/* Why is this project important to you? What inspired it? Why did you choose to build
@@ -145,7 +148,7 @@ you faced?  */}
       <p>
         Google Maps integration was fairly straightforward because of existing packages and because
         I had already some experience with Google APIs from my{" "}
-        <Link href="/project/batch-calendar-events">Batch calendar events project.</Link>
+        <Link to="/project/batch-calendar-events">Batch calendar events project.</Link>
       </p>
       <h3>Deploying</h3>
       <p>

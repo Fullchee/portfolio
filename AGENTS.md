@@ -1,4 +1,4 @@
-Playbook: the `fz:playbook` skill, page `nextjs-site`. Add lessons that apply to every project of this type there, not here.
+TanStack Start on a Cloudflare Worker. Before you change routing, hosting, images or fonts, read `docs/adr/0001-tanstack-start-on-cloudflare.md`.
 
 ## Agent skills
 
@@ -28,16 +28,6 @@ Commit messages must follow Conventional Commits.
 - **Fallow** has no baseline: fix each finding. It runs only `dead-code` and `dupes`; health scores without coverage are estimates.
 - **Worktrees**: create them with `git worktree add -b <branch> ../portfolio.<branch> origin/main`, then run `scripts/setup-worktree.sh` there. It copies `CLAUDE.local.md` and `.env*`, then installs packages.
 - **Shared setup files**: `scripts/install-if-lock-changed.sh` and `.claude/hooks/format-edited-file.sh` come from `~/personal-projects/journal`. Edit them there, then run its `scripts/sync-shared-setup.sh` with this repo's path.
-
-<!-- BEGIN:nextjs-agent-rules -->
-
-## This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
 
 ## Lessons log
 

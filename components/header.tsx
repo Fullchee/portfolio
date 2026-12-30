@@ -1,10 +1,10 @@
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import { HomeLogoLink } from "#components/sound/HomeLogoLink";
 
 const HeaderItem = ({ href, label }: { href: string; label: string }) => {
   return (
     <li className="px-4 py-8 text-xl">
-      <Link href={href} className="pb-1 font-mono-display tracking-wider no-underline">
+      <Link to={href} className="pb-1 font-mono-display tracking-wider no-underline">
         {label}
       </Link>
     </li>

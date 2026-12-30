@@ -1,5 +1,3 @@
-"use client";
-
 import { Icon } from "#components/common/icons";
 import { useClickSound, useSoundEnabled } from "#components/sound/useClickSound";
 import { setSoundEnabled } from "#lib/soundPreference";

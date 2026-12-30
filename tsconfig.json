@@ -1,18 +1,12 @@
 {
   "compilerOptions": {
-    // Next.js writes these back in on every build if absent, so they stay pinned here
-    "allowJs": true,
-    "incremental": true,
     "jsx": "react-jsx",
     "lib": ["dom", "dom.iterable", "esnext"],
-    "module": "preserve", // because Next.js bundles with Turbopack
+    "module": "preserve", // because Vite bundles
     "noEmit": true,
-    "plugins": [{ "name": "next" }],
     "skipLibCheck": true, // skip checking `.d.ts`, (skips all node_modules)
     "strict": true,
-    "target": "ES2017",
-
-    // Beyond Next.js defaults
+    "target": "ES2022",
     "moduleDetection": "force", // treat all files as modules, avoids 'cannot redeclare block-scoped variable' errors
     "noFallthroughCasesInSwitch": true, // catch missing break statements in switch statements, off by default
     "noImplicitOverride": true, // Makes the override keyword actually useful in classes
@@ -31,13 +25,7 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
-  // tsconfig.node.json covers scripts; the vendored anti-slop plugin is upstream code.
-  "exclude": ["node_modules", "scripts", "stylelint.config.ts", "tools/oxlint/anti-slop"],
-  "include": [
-    "next-env.d.ts",
-    ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts",
-    "**/*.ts",
-    "**/*.tsx"
-  ]
+  // scripts/tsconfig.json covers scripts; the vendored anti-slop plugin is upstream code.
+  "exclude": ["node_modules", "dist", "scripts", "stylelint.config.ts", "tools/oxlint/anti-slop"],
+  "include": ["**/*.ts", "**/*.tsx"]
 }

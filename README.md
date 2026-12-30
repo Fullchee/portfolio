@@ -1,10 +1,8 @@
 # portfolio
 
-[![Vercel deploy status](https://img.shields.io/github/deployments/Fullchee/portfolio/Production?label=vercel&logo=vercel)](https://fullchee.com)
-
 Made with
 
-- Next.js (App Router)
+- TanStack Start on Cloudflare Workers
 - Tailwind CSS 4
 - TypeScript
 - MDX
@@ -38,17 +36,21 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 
 ## Routing
 
-Routes live under `app/` (Next.js App Router) with server components by default. The shared layout is `app/layout.tsx`.
+Each file in `app/routes/` is a route, and `app/routes/__root.tsx` is the shared layout. MDX text lives in `app/content/`. The build saves every page as HTML.
 
 - `/` home
 - `/project` and `/project/<name>` project case studies
-- `/uses` (MDX)
+- `/role/<name>` role case studies
+- `/uses` and `/llm/<name>` (MDX)
 - `/attributions`
 
 ## Deploy
 
-The site is hosted on Vercel (`vercel.json`). Merging a PR into `main` deploys it (automatic).
-GitHub Actions (`.github/workflows/ci.yml`) builds every push to `main` and every PR.
+`bun run deploy` builds the site and ships it to the `portfolio` Worker (`wrangler.jsonc`) at https://portfolio.fullchee.workers.dev.
+
+https://fullchee.com still serves the last Next.js build from Vercel until its DNS moves to Cloudflare. `vercel.json` stops Vercel from building newer commits.
+
+GitHub Actions (`.github/workflows/ci.yml`) checks and builds every push to `main` and every PR. It does not deploy.
 
 ## Tasks
 
@@ -57,4 +59,5 @@ Open work lives in `backlog/tasks/`. Run `bun run backlog browser` to see the bo
 ## More docs
 
 - [Dependencies](docs/dependencies.md): why each package is here.
+- [Why TanStack Start and Cloudflare](docs/adr/0001-tanstack-start-on-cloudflare.md)
 - [Previous portfolios](docs/previous-portfolios.md): the 2019 and 2020 sites.

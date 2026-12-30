@@ -1,13 +1,18 @@
+import { createFileRoute } from "@tanstack/react-router";
 import { CaseStudyList } from "#components/caseStudy/CaseStudyList";
-import { buildMetadata } from "#lib/metadata";
+import { pageHead } from "#lib/metadata";
 
-export const metadata = buildMetadata({
-  title: "Projects",
-  description: "Projects I've been working on",
-  path: "/project",
+export const Route = createFileRoute("/project/")({
+  head: () =>
+    pageHead({
+      title: "Projects",
+      description: "Projects I've been working on",
+      path: "/project",
+    }),
+  component: ProjectIndexPage,
 });
 
-export default function ProjectIndexPage() {
+function ProjectIndexPage() {
   return (
     <>
       <h1>Projects</h1>

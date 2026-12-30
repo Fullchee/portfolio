@@ -13,8 +13,6 @@ export const roles: Role[] = [
       path: "/assets/images/projects/forma/f-logo.png",
       width: 500,
       height: 300,
-      placeholder:
-        "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mMMUz74HwAETAI7zNe8cAAAAABJRU5ErkJggg==",
     },
   },
   {
@@ -27,8 +25,6 @@ export const roles: Role[] = [
       path: "/assets/images/projects/ibm/IBM_logo.svg",
       width: 500,
       height: 300,
-      placeholder:
-        "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mOUitz8HwAD4gInyYWRnAAAAABJRU5ErkJggg==",
     },
     ogImage: {
       alt: "old 8 stripe IBM logo",

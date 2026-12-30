@@ -1,11 +1,6 @@
+import { createFileRoute } from "@tanstack/react-router";
 import { iconCredits, type IconCredit } from "#components/common/icons";
-import { buildMetadata } from "#lib/metadata";
-
-export const metadata = buildMetadata({
-  title: "Attributions",
-  description: "Icon and sound attributions used on fullchee.com",
-  path: "/attributions",
-});
+import { pageHead } from "#lib/metadata";
 
 const libraries: Record<IconCredit["library"], { url: (name: string) => string; licence: string }> =
   {
@@ -31,7 +26,17 @@ const Attribution = ({ credit: { library, name } }: { credit: IconCredit }) => {
   );
 };
 
-export default function AttributionsPage() {
+export const Route = createFileRoute("/attributions")({
+  head: () =>
+    pageHead({
+      title: "Attributions",
+      description: "Icon and sound attributions used on fullchee.com",
+      path: "/attributions",
+    }),
+  component: AttributionsPage,
+});
+
+function AttributionsPage() {
   return (
     <ul className="p-10">
       {iconCredits.map((credit) => (

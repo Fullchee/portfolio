@@ -1,39 +1,34 @@
-import type { CaseStudyFields, CaseStudyImage } from "#lib/caseStudy";
+import type { CaseStudyFields } from "#lib/caseStudy";
+import type { SiteImage } from "#lib/metadata";
 import type { SkillId } from "#lib/skills";
 
 export type Project = CaseStudyFields & {
   kind: "project";
-  hero?: CaseStudyImage;
+  hero?: SiteImage;
   demoUrl?: string;
   githubProject?: string;
   skills?: SkillId[];
 };
 
-const hongFaGraniteImage: CaseStudyImage = {
+const hongFaGraniteImage: SiteImage = {
   alt: "Hong fa granite.com home page",
   path: "https://res.cloudinary.com/dnboci3v7/image/upload/v1650223661/portfolio/hong-fa-granite/hong-fa-granite_zgtsd1.png",
   width: 960,
   height: 601,
-  placeholder:
-    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP88eX9fwAJowPcYNPZ7gAAAABJRU5ErkJggg==",
 };
 
-const remindersImage: CaseStudyImage = {
+const remindersImage: SiteImage = {
   alt: "screenshot of the reminders project",
   path: "https://res.cloudinary.com/dnboci3v7/image/upload/v1650224525/portfolio/reminders/reminders_ayjw5d.png",
   width: 960,
   height: 596,
-  placeholder:
-    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8+uz7fwAJfQPTibFsiQAAAABJRU5ErkJggg==",
 };
 
-const batchCalendarEventsImage: CaseStudyImage = {
+const batchCalendarEventsImage: SiteImage = {
   alt: "Screenshot of the batch calendar events project on a mobile and desktop",
   path: "https://res.cloudinary.com/dnboci3v7/image/upload/v1650224576/portfolio/batch-calendar-events/batch-calendar-events_x1fjcv.png",
   width: 960,
   height: 596,
-  placeholder:
-    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mO8+fznfwAJFAO6gSu5LgAAAABJRU5ErkJggg==",
 };
 
 export const projects: Project[] = [
@@ -47,16 +42,12 @@ export const projects: Project[] = [
       path: "https://res.cloudinary.com/dnboci3v7/image/upload/v1650224465/portfolio/toronto-water-monitor/toronto-water-monitor_nogsmd.png",
       width: 500,
       height: 300,
-      placeholder:
-        "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mO89vz3fwAJDAO5snBJQwAAAABJRU5ErkJggg==",
     },
     hero: {
       alt: "Screenshot of toronto water monitor project on the Safari browser",
       path: "https://res.cloudinary.com/dnboci3v7/image/upload/v1650224467/portfolio/toronto-water-monitor/desktop_shadow_kn9zco.png",
       width: 960,
       height: 624,
-      placeholder:
-        "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mO89vz3fwAJDAO5snBJQwAAAABJRU5ErkJggg==",
     },
     demoUrl: "https://toronto-water-monitor.netlify.app/",
     githubProject: "toronto-water-monitor-backend",

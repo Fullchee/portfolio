@@ -1,0 +1,6 @@
+# The test address must not compete with fullchee.com in search results.
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex
+
+/assets/*
+  X-Content-Type-Options: nosniff

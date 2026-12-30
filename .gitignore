@@ -8,9 +8,10 @@
 # testing
 /coverage
 
-# next.js
-/.next/
-/out/
+# Vite, TanStack Start and Wrangler
+/dist/
+/.tanstack/
+/.wrangler/
 
 # production
 /build
@@ -31,18 +32,11 @@ yarn-error.log*
 .env.test.local
 .env.production.local
 
-# vercel
-.vercel
-.turbo
-
 public/assets/Fullchee_Resume.pdf
 public/assets/fullchee_resume-full-stack.pdf
 tsconfig.tsbuildinfo
 
 .env
-
-# next.js generated types
-next-env.d.ts
 
 # Sentry Config File
 .env.sentry-build-plugin

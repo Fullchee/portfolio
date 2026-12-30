@@ -1,15 +1,9 @@
+import { createFileRoute } from "@tanstack/react-router";
 import { AboutMe } from "#components/homePage/aboutMe";
 import { Intro } from "#components/homePage/intro";
 import { Skills } from "#components/homePage/skills";
-import { buildMetadata, siteBaseUrl } from "#lib/metadata";
+import { pageHead, siteBaseUrl } from "#lib/metadata";
 import { CaseStudyList } from "#components/caseStudy/CaseStudyList";
-
-export const metadata = buildMetadata({
-  title: "Full-stack developer | Fullchee Zhang",
-  description:
-    "Fullchee Zhang is a full-stack developer who makes teams faster with docs, tooling and teaching.",
-  path: "/",
-});
 
 const profileJsonLd = {
   "@context": "https://schema.org",
@@ -25,7 +19,19 @@ const profileJsonLd = {
   },
 };
 
-export default function HomePage() {
+export const Route = createFileRoute("/")({
+  head: () =>
+    pageHead({
+      title: "Full-stack developer | Fullchee Zhang",
+      documentTitle: "Full-stack developer | Fullchee Zhang",
+      description:
+        "Fullchee Zhang is a full-stack developer who makes teams faster with docs, tooling and teaching.",
+      path: "/",
+    }),
+  component: HomePage,
+});
+
+function HomePage() {
   return (
     <>
       <script

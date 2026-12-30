@@ -1,14 +1,17 @@
 {
   "$schema": "./node_modules/fallow/schema.json",
   // Vendored oxlint plugin; `install-anti-slop` owns it and replaces it on update.
-  "ignorePatterns": ["tools/oxlint/anti-slop/**"],
+  "ignorePatterns": ["tools/oxlint/anti-slop/**", "app/routeTree.gen.ts"],
+  // TanStack Start loads these by name.
+  "entry": ["app/router.tsx", "app/server.ts", "app/routes/**/*.{ts,tsx}"],
+  // MDX has no local components: each one must be exported.
+  "ignoreExports": [{ "file": "app/content/*.mdx", "exports": ["*"] }],
   "workspaces": {
     "patterns": ["."],
   },
   // lint:sh runs the shellcheck and shfmt that mise.toml pins.
   "ignoreBinaries": ["shellcheck", "shfmt"],
   "ignoreDependencies": [
-    "@next/mdx",
     // Imported only by the vendored anti-slop plugin, which is ignored above
     "@oxlint/plugins",
   ],

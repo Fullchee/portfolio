@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Image } from "#components/common/Image";
 
 export const Intro = () => {
   return (
@@ -23,8 +23,8 @@ export const Intro = () => {
           width={150}
           height={150}
           alt="Headshot of Fullchee Zhang in a suit"
-          preload
-        ></Image>
+          isAboveFold
+        />
       </div>
     </section>
   );

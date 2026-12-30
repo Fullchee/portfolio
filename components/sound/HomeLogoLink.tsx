@@ -1,7 +1,5 @@
-"use client";
-
-import Image from "next/image";
-import Link from "next/link";
+import { Image } from "#components/common/Image";
+import { Link } from "@tanstack/react-router";
 import { useClickSound, useSoundEnabled } from "#components/sound/useClickSound";
 
 const clickOptions = { volume: 0.3 };
@@ -12,7 +10,7 @@ export const HomeLogoLink = () => {
 
   return (
     <Link
-      href="/"
+      to="/"
       onPointerDown={soundEnabled ? click.press : undefined}
       onPointerUp={soundEnabled ? click.release : undefined}
     >

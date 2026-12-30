@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import { SoundToggle } from "#components/sound/SoundToggle";
 
 export const Footer = () => {
@@ -12,18 +12,18 @@ export const Footer = () => {
           <a href="https://www.linkedin.com/in/fullchee" className="mx-3 font-bold no-underline">
             LinkedIn
           </a>
-          <Link href="/assets/Fullchee-Resume.pdf" className="mx-3 font-bold no-underline">
+          <a href="/assets/Fullchee-Resume.pdf" className="mx-3 font-bold no-underline">
             Resume
-          </Link>
+          </a>
           <SoundToggle />
         </div>
 
         <p className="text-center text-xs">
           Made with{" "}
-          <Link href="/attributions" className="text-center">
+          <Link to="/attributions" className="text-center">
             Creative Commons Resources
           </Link>
-          , <a href="https://nextjs.org/">Next.js</a>,{" "}
+          , <a href="https://tanstack.com/start">TanStack Start</a>,{" "}
           <a href="https://tailwindcss.com/">Tailwind.css</a> and love ❤️
         </p>
       </div>

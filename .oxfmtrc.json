@@ -6,6 +6,8 @@
     // The Backlog.md CLI writes these files in its own style.
     "backlog/",
     "bun.lock",
+    // TanStack Router writes this file on every dev and build run.
+    "app/routeTree.gen.ts",
     "*.mdx",
     "tools/oxlint/anti-slop/",
     ".agents/skills/",

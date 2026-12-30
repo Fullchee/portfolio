@@ -1,7 +1,6 @@
-import Image from "next/image";
+import { Image } from "#components/common/Image";
 import { CaseStudyList } from "#components/caseStudy/CaseStudyList";
 import { ProjectOverview } from "#components/project/ProjectOverview";
-import { caseStudyImageProps } from "#lib/caseStudy";
 import type { Project } from "#lib/projects";
 
 interface Props {
@@ -10,6 +9,8 @@ interface Props {
 }
 
 export const ProjectPage = ({ children, project }: Props) => {
+  const { hero } = project;
+
   return (
     <>
       <h1>{project.title}</h1>
@@ -18,7 +19,9 @@ export const ProjectPage = ({ children, project }: Props) => {
         githubProject={project.githubProject}
         skills={project.skills}
       />
-      {project.hero ? <Image {...caseStudyImageProps(project.hero)} /> : null}
+      {hero ? (
+        <Image src={hero.path} alt={hero.alt} width={hero.width} height={hero.height} isAboveFold />
+      ) : null}
       {children}
       <h2 className="pt-12 pb-6">Other projects</h2>
       <CaseStudyList kind="project" skipSlug={project.slug} />

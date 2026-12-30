@@ -27,5 +27,5 @@
     "noUnusedParameters": true,
     "verbatimModuleSyntax": true
   },
-  "include": ["stylelint.config.ts", "scripts/**/*.ts"]
+  "include": ["**/*.ts", "../stylelint.config.ts"]
 }

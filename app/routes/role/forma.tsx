@@ -1,18 +1,25 @@
+import { createFileRoute } from "@tanstack/react-router";
 import { calculateSejour } from "#components/common/utilities";
 import { CaseStudySection } from "#components/caseStudy/CaseStudySection";
 import { RolePage } from "#components/role/RolePage";
-import { caseStudyMetadata, getCaseStudy } from "#lib/caseStudy";
+import { caseStudyHead, getCaseStudy } from "#lib/caseStudy";
 
 const role = getCaseStudy("role", "forma");
 
-export const metadata = caseStudyMetadata(role);
+export const Route = createFileRoute("/role/forma")({
+  head: () => caseStudyHead(role),
+  // Runs at build time, so the visitor's browser shows the same number as the HTML.
+  loader: () => calculateSejour(new Date("2021-03-01")),
+  component: FormaPage,
+});
 
-export default function FormaPage() {
+function FormaPage() {
+  const years = Route.useLoaderData();
+
   return (
     <RolePage role={role}>
       <p>
-        Full-stack React, Django and SQL developer at Forma.ai for{" "}
-        {calculateSejour(new Date("2021-03-01"))} years (since March 2021).
+        Full-stack React, Django and SQL developer at Forma.ai for {years} years (since March 2021).
       </p>
 
       <CaseStudySection

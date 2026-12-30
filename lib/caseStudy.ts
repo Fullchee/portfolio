@@ -1,21 +1,13 @@
-import { buildMetadata } from "#lib/metadata";
+import { pageHead, type SiteImage } from "#lib/metadata";
 import { projects, type Project } from "#lib/projects";
 import { roles, type Role } from "#lib/roles";
-
-export interface CaseStudyImage {
-  alt: string;
-  path: string;
-  width: number;
-  height: number;
-  placeholder?: string;
-}
 
 export interface CaseStudyFields {
   slug: string;
   title: string;
   description: string;
-  image: CaseStudyImage;
-  ogImage?: CaseStudyImage;
+  image: SiteImage;
+  ogImage?: SiteImage;
 }
 
 export type CaseStudy = Project | Role;
@@ -37,33 +29,19 @@ export const getCaseStudy = <K extends CaseStudyKind>(kind: K, slug: string): Ca
   return caseStudy;
 };
 
-/** The app/<kind>/<slug>/page.tsx folder layout mirrors this; caseStudy.test.ts checks it. */
+/** The app/routes/<kind>/<slug>.tsx files mirror this; caseStudy.test.ts checks it. */
 export const caseStudyUrl = ({ kind, slug }: CaseStudy) => `/${kind}/${slug}`;
 
-const defaultBlurDataURL =
-  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mO89vz3fwAJDAO5snBJQwAAAABJRU5ErkJggg==";
-
-export const caseStudyImageProps = ({ alt, path, width, height, placeholder }: CaseStudyImage) => ({
-  src: path,
-  alt,
-  width,
-  height,
-  placeholder: "blur" as const,
-  blurDataURL: placeholder ?? defaultBlurDataURL,
-});
-
-const ogImage = (caseStudy: CaseStudy) =>
+const socialImage = (caseStudy: CaseStudy) =>
   caseStudy.ogImage ??
   (caseStudy.kind === "project" ? caseStudy.hero : undefined) ??
   caseStudy.image;
 
-export const caseStudyMetadata = (caseStudy: CaseStudy) => {
-  const image = ogImage(caseStudy);
-
-  return buildMetadata({
+/** What a Case study route's `head` returns. */
+export const caseStudyHead = (caseStudy: CaseStudy) =>
+  pageHead({
     title: caseStudy.title,
     description: caseStudy.description,
     path: caseStudyUrl(caseStudy),
-    images: [{ url: image.path, width: image.width, height: image.height, alt: image.alt }],
+    image: socialImage(caseStudy),
   });
-};

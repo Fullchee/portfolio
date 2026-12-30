@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 
 const Emoji = ({ children }: { children: string }) => <span aria-hidden="true">{children}</span>;
 
@@ -41,10 +41,10 @@ export const AboutMe = () => {
         </h3>
         <ul>
           <li>
-            <Link href="/uses">The tools I use</Link>
+            <Link to="/uses">The tools I use</Link>
           </li>
           <li>
-            <Link href="/llm/tooling">My LLM tooling</Link>
+            <Link to="/llm/tooling">My LLM tooling</Link>
           </li>
         </ul>
       </article>

@@ -2,12 +2,61 @@
 
 @plugin "@tailwindcss/typography";
 
-/* stylelint-disable no-unknown-custom-properties -- next/font defines the font variables in app/layout.tsx */
+@font-face {
+  font-family: Inter;
+  src: url("../app/fonts/Inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Arial at the size of Inter, so text does not move when the font arrives. */
+@font-face {
+  font-family: "Inter fallback";
+  src: local("Arial");
+  ascent-override: 90%;
+  descent-override: 22.43%;
+  line-gap-override: 0%;
+  size-adjust: 107.64%;
+}
+
+@font-face {
+  font-family: Comfortaa;
+  src: url("../app/fonts/Comfortaa.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+/* Arial at the size of Comfortaa, so text does not move when the font arrives. */
+@font-face {
+  font-family: "Comfortaa fallback";
+  src: local("Arial");
+  ascent-override: 74.59%;
+  descent-override: 19.81%;
+  line-gap-override: 0%;
+  size-adjust: 118.11%;
+}
+
+@font-face {
+  font-family: "Major Mono Display";
+  src: url("../app/fonts/MajorMonoDisplay.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Arial at the size of Major Mono Display, so text does not move when the font arrives. */
+@font-face {
+  font-family: "Major Mono Display fallback";
+  src: local("Arial");
+  ascent-override: 55.5%;
+  descent-override: 6.17%;
+  line-gap-override: 0%;
+  size-adjust: 162.17%;
+}
+
 @theme {
-  --font-display: var(--font-comfortaa), ui-rounded, sans-serif;
-  --font-mono-display: var(--font-major-mono-display), ui-monospace, monospace;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  /* stylelint-enable no-unknown-custom-properties */
+  --font-display: "Comfortaa", "Comfortaa fallback", ui-rounded, sans-serif;
+  --font-mono-display: "Major Mono Display", "Major Mono Display fallback", ui-monospace, monospace;
+  --font-sans: "Inter", "Inter fallback", ui-sans-serif, system-ui, sans-serif;
   --color-brand-50: #eff6ff;
   --color-brand-400: #60a5fa;
   --color-brand-500: #3b82f6;

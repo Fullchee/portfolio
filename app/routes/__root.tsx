@@ -1,91 +1,77 @@
-import "#styles/globals.css";
-import type { Metadata } from "next";
-import localFont from "next/font/local";
-import type { ReactNode } from "react";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
+import { captureException } from "@sentry/react";
+import {
+  HeadContent,
+  Link,
+  Outlet,
+  Scripts,
+  createRootRoute,
+  type ErrorComponentProps,
+} from "@tanstack/react-router";
+import { useEffect, type ReactNode } from "react";
+import comfortaaUrl from "#app/fonts/Comfortaa.woff2?url";
+import interUrl from "#app/fonts/Inter.woff2?url";
+import majorMonoDisplayUrl from "#app/fonts/MajorMonoDisplay.woff2?url";
 import { Footer } from "#components/footer";
 import { Header } from "#components/header";
-import { siteBaseUrl } from "#lib/metadata";
+import stylesUrl from "#styles/globals.css?url";
 
-const inter = localFont({
-  src: "./fonts/Inter.woff2",
-  weight: "100 900",
-  variable: "--font-inter",
+const touchIconSizes = [
+  "57x57",
+  "114x114",
+  "72x72",
+  "144x144",
+  "60x60",
+  "120x120",
+  "76x76",
+  "152x152",
+];
+
+const icons = [
+  { file: "favicon-196x196.png", sizes: "196x196" },
+  { file: "favicon-96x96.png", sizes: "96x96" },
+  { file: "favicon-128.png", sizes: "128x128" },
+];
+
+export const Route = createRootRoute({
+  head: () => ({
+    meta: [
+      { charSet: "utf8" },
+      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { title: "Fullstack Developer | Fullchee Zhang" },
+    ],
+    links: [
+      ...[interUrl, comfortaaUrl, majorMonoDisplayUrl].map((href) => ({
+        rel: "preload",
+        href,
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous" as const,
+      })),
+      { rel: "stylesheet", href: stylesUrl },
+      ...touchIconSizes.map((sizes) => ({
+        rel: "apple-touch-icon-precomposed",
+        sizes,
+        href: `/favicon/apple-touch-icon-${sizes}.png`,
+      })),
+      ...icons.map(({ file, sizes }) => ({
+        rel: "icon",
+        type: "image/png",
+        sizes,
+        href: `/favicon/${file}`,
+      })),
+    ],
+  }),
+  shellComponent: RootDocument,
+  component: Outlet,
+  notFoundComponent: NotFound,
+  errorComponent: PageError,
 });
 
-const comfortaa = localFont({
-  src: "./fonts/Comfortaa.woff2",
-  weight: "300 700",
-  variable: "--font-comfortaa",
-});
-
-const majorMonoDisplay = localFont({
-  src: "./fonts/MajorMonoDisplay.woff2",
-  weight: "400",
-  variable: "--font-major-mono-display",
-});
-
-export const metadata: Metadata = {
-  title: {
-    template: "%s | Fullchee Zhang",
-    default: "Fullstack Developer | Fullchee Zhang",
-  },
-  description:
-    "Fullchee Zhang is a full-stack developer who makes teams faster with docs, tooling and teaching.",
-  metadataBase: new URL(siteBaseUrl),
-};
-
-export default function RootLayout({ children }: { children: ReactNode }) {
+function RootDocument({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${comfortaa.variable} ${majorMonoDisplay.variable}`}
-    >
+    <html lang="en">
       <head>
-        <link
-          rel="apple-touch-icon-precomposed"
-          sizes="57x57"
-          href="/favicon/apple-touch-icon-57x57.png"
-        />
-        <link
-          rel="apple-touch-icon-precomposed"
-          sizes="114x114"
-          href="/favicon/apple-touch-icon-114x114.png"
-        />
-        <link
-          rel="apple-touch-icon-precomposed"
-          sizes="72x72"
-          href="/favicon/apple-touch-icon-72x72.png"
-        />
-        <link
-          rel="apple-touch-icon-precomposed"
-          sizes="144x144"
-          href="/favicon/apple-touch-icon-144x144.png"
-        />
-        <link
-          rel="apple-touch-icon-precomposed"
-          sizes="60x60"
-          href="/favicon/apple-touch-icon-60x60.png"
-        />
-        <link
-          rel="apple-touch-icon-precomposed"
-          sizes="120x120"
-          href="/favicon/apple-touch-icon-120x120.png"
-        />
-        <link
-          rel="apple-touch-icon-precomposed"
-          sizes="76x76"
-          href="/favicon/apple-touch-icon-76x76.png"
-        />
-        <link
-          rel="apple-touch-icon-precomposed"
-          sizes="152x152"
-          href="/favicon/apple-touch-icon-152x152.png"
-        />
-        <link rel="icon" type="image/png" href="/favicon/favicon-196x196.png" sizes="196x196" />
-        <link rel="icon" type="image/png" href="/favicon/favicon-96x96.png" sizes="96x96" />
-        <link rel="icon" type="image/png" href="/favicon/favicon-128.png" sizes="128x128" />
+        <HeadContent />
       </head>
       <body className="bg-page text-ink">
         <Header />
@@ -93,9 +79,32 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <main>{children}</main>
         </div>
         <Footer />
-        <SpeedInsights />
-        <Analytics />
+        <Scripts />
       </body>
     </html>
+  );
+}
+
+function NotFound() {
+  return (
+    <>
+      <h1>Page not found</h1>
+      <p>
+        This address has no page. <Link to="/">Go to the home page</Link>.
+      </p>
+    </>
+  );
+}
+
+function PageError({ error }: ErrorComponentProps) {
+  useEffect(() => {
+    captureException(error);
+  }, [error]);
+
+  return (
+    <>
+      <h1>This page has a problem</h1>
+      <p>Reload the page to try again.</p>
+    </>
   );
 }
