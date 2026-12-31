@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { calculateSejour } from "#components/common/utilities";
 import { CaseStudySection } from "#components/caseStudy/CaseStudySection";
 import { RolePage } from "#components/role/RolePage";
 import { caseStudyHead, getCaseStudy } from "#lib/caseStudy";
@@ -8,19 +7,13 @@ const role = getCaseStudy("role", "forma");
 
 export const Route = createFileRoute("/role/forma")({
   head: () => caseStudyHead(role),
-  // Runs at build time, so the visitor's browser shows the same number as the HTML.
-  loader: () => calculateSejour(new Date("2021-03-01")),
   component: FormaPage,
 });
 
 function FormaPage() {
-  const years = Route.useLoaderData();
-
   return (
     <RolePage role={role}>
-      <p>
-        Full-stack React, Django and SQL developer at Forma.ai for {years} years (since March 2021).
-      </p>
+      <p>I was a full-stack React, Django and SQL developer at Forma.ai from 2021 to 2025.</p>
 
       <CaseStudySection
         image={{
@@ -35,12 +28,12 @@ function FormaPage() {
           <strong>Building Dashboards</strong>
         </p>
         <p>
-          I build modern incentive compensation dashboards and core components to help sales people
-          understand how they're getting paid.
+          I built modern incentive compensation dashboards and core components to help sales people
+          understand how they were getting paid.
         </p>
         <p>
-          On the frontend, I use TypeScript and JavaScript with React. Some libraries that I've used
-          are
+          On the frontend, I used TypeScript and JavaScript with React. Some libraries that I used
+          were
         </p>
         <ul>
           <li>
@@ -54,9 +47,9 @@ function FormaPage() {
           </li>
         </ul>
 
-        <p>To test the frontend, we use Jest and React Testing Library</p>
+        <p>To test the frontend, we used Jest and React Testing Library</p>
 
-        <p>For styling, we use SASS</p>
+        <p>For styling, we used SASS</p>
 
         <p>I also started an article club and heavily contributed to TIL channels</p>
       </CaseStudySection>
