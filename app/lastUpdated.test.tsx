@@ -31,6 +31,11 @@ test.each(["/ai", ...llmUrls])("%s shows its Last updated date", async (url) => 
   );
 });
 
+// Markdown reads an empty nested "-" as an underline that makes its parent item a heading.
+test.each(["/ai", ...llmUrls])("%s has no heading inside a list item", async (url) => {
+  expect(await renderMain(url)).not.toMatch(/<li>\s*<h\d/);
+});
+
 test.each(caseStudies.map((caseStudy) => caseStudyUrl(caseStudy)))(
   "the Case study %s shows no date",
   async (url) => {
