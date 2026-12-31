@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { caseStudies, caseStudyUrl } from "#lib/caseStudy";
+import { caseStudyUrl } from "#lib/caseStudy";
 import { siteBaseUrl } from "#lib/metadata";
+import { roles } from "#lib/roles";
 
-const staticPaths = ["/", "/project", "/ai", "/llm/code-review", "/uses", "/attributions"];
+const staticPaths = ["/", "/work", "/ai", "/llm/code-review", "/uses", "/attributions"];
 
 const sitemap = () => {
-  const paths = [...staticPaths, ...caseStudies.map((caseStudy) => caseStudyUrl(caseStudy))];
+  const paths = [...staticPaths, ...roles.map((role) => caseStudyUrl(role))];
   const urls = paths.map((path) => `<url>\n<loc>${siteBaseUrl}${path}</loc>\n</url>`);
 
   return `<?xml version="1.0" encoding="UTF-8"?>

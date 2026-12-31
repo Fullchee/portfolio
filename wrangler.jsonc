@@ -7,7 +7,7 @@
   "workers_dev": true,
   "preview_urls": false,
   "assets": {
-    // Pages are prerendered to project.html and served at /project.
+    // Pages are prerendered to work.html and served at /work.
     "html_handling": "drop-trailing-slash",
   },
   "observability": { "enabled": true },

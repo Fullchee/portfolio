@@ -15,14 +15,14 @@ const SkillItem = ({ id }: { id: SkillId }) => {
 };
 
 interface SkillListProps {
-  title?: string;
+  title: string;
   skills: SkillId[];
 }
 
 export const SkillList = ({ title, skills }: SkillListProps) => {
   return (
     <section>
-      {title === undefined ? null : <h3>{title}</h3>}
+      <h3>{title}</h3>
       <ul className="skills no-list-item flex flex-wrap">
         {skills.map((id) => (
           <SkillItem key={id} id={id} />

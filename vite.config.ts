@@ -19,7 +19,7 @@ const plugins =
           srcDirectory: "app",
           prerender: {
             enabled: true,
-            // Writes project.html, so /project needs no redirect to /project/.
+            // Writes work.html, so /work needs no redirect to /work/.
             autoSubfolderIndex: false,
             // The crawler saves every link as text, which would corrupt the resume PDF.
             crawlLinks: false,

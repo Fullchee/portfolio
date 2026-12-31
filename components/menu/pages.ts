@@ -1,4 +1,11 @@
-import { FileText, FolderCode, House, Sparkles, Wrench, type LucideIcon } from "lucide-react";
+import {
+  BriefcaseBusiness,
+  FileText,
+  House,
+  Sparkles,
+  Wrench,
+  type LucideIcon,
+} from "lucide-react";
 
 export interface MenuPage {
   label: string;
@@ -11,7 +18,7 @@ export interface MenuPage {
 export const homePage: MenuPage = { label: "Home", href: "/", icon: House };
 
 export const innerPages: MenuPage[] = [
-  { label: "Projects", href: "/project", icon: FolderCode },
+  { label: "Work", href: "/work", icon: BriefcaseBusiness },
   { label: "Uses", href: "/uses", icon: Wrench },
   { label: "How I use AI", href: "/ai", icon: Sparkles },
   { label: "Resume", href: "/assets/Fullchee-Resume.pdf", icon: FileText, isFile: true },

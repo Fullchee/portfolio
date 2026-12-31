@@ -1,13 +1,16 @@
 ---
 id: TASK-26
 title: Remove the side projects from the site
-status: To Do
-assignee: []
+status: Done
+assignee:
+  - '@Fullchee'
 created_date: '2026-11-15T05:54:52Z'
-updated_date: '2026-12-31T04:04:34Z'
+updated_date: '2026-12-31T13:39:27Z'
 field_updated_at:
+  status: '2026-12-31T13:39:27.288Z'
+  assignee: '2026-12-31T13:31:11.080Z'
   labels: '2026-12-31T04:04:34.214Z'
-  content: '2026-12-31T04:04:34.214Z'
+  content: '2026-12-31T13:39:27.288Z'
 labels:
   - enhancement
   - ready-for-agent
@@ -15,6 +18,15 @@ dependencies: []
 references:
   - https://github.com/Fullchee/portfolio/issues/26
 ordinal: 2000
+workflow_history:
+  - at: '2026-12-31T13:31:11Z'
+    from: To Do
+    status: In Progress
+  - at: '2026-12-31T13:39:26Z'
+    checked: {ac: [1, 2, 3, 4, 5]}
+  - at: '2026-12-31T13:39:27Z'
+    from: In Progress
+    status: Done
 ---
 
 ## Description
@@ -31,11 +43,11 @@ The site shows roles, tooling and writing, with no side projects.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The Toronto water monitor, Hong Fa Granite, Reminders and Batch calendar events pages are gone, with every file that only they use.
-- [ ] #2 The menu shows `Work`, which opens a `/work` page that lists the roles. `Projects` is gone from the menu, the home page, the role pages, the sitemap and `/llms.txt`.
-- [ ] #3 `/project` redirects to `/work`, and the four old project addresses redirect to the home page. The existing redirects for Forma and IBM still work.
-- [ ] #4 `PRODUCT.md` and `GLOSSARY.md` match the site.
-- [ ] #5 `bun run check` passes.
+- [x] #1 The Toronto water monitor, Hong Fa Granite, Reminders and Batch calendar events pages are gone, with every file that only they use.
+- [x] #2 The menu shows `Work`, which opens a `/work` page that lists the roles. `Projects` is gone from the menu, the home page, the role pages, the sitemap and `/llms.txt`.
+- [x] #3 `/project` redirects to `/work`, and the four old project addresses redirect to the home page. The existing redirects for Forma and IBM still work.
+- [x] #4 `PRODUCT.md` and `GLOSSARY.md` match the site.
+- [x] #5 `bun run check` passes.
 <!-- AC:END -->
 
 ## Comments
@@ -75,3 +87,27 @@ Only roles remain. Old project links keep working through permanent redirects.
 
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+The site shows only roles, tooling and writing.
+
+Built:
+- Deleted the four side project pages and the old project list, with their images, videos, icons, credits and the CSS and Gatsby skills.
+- Added `/work`, which lists Forma and IBM. The menu shows `Work`. Projects is gone from the home page, role pages, sitemap and `/llms.txt`.
+- `/project` redirects to `/work` and the four old project addresses redirect to `/`, all with 308.
+- Dropped the Case study kind, the Cloudinary resizing in `Image` that only the removed pages used, and the unused `code-branch` icon.
+- Updated `PRODUCT.md`, `GLOSSARY.md`, `README.md` and both ADRs.
+
+Checks:
+- `bun run check` passes after the rebase onto main: lint, test, fallow and build. The rebase first broke `app/lastUpdated.test.tsx`, new on main, which used the removed `caseStudies` export; it now reads `roles`.
+- Before the rebase, local preview requests confirmed the new redirects and the existing Forma, IBM and `/llm/tooling` ones, and `/work` was viewed in a browser at desktop width.
+- The sitemap and `/llms.txt` have no automated test; their output was read from the preview.
+- Code review: one reviewer read the diff by hand, because the review skill ended without a report. No defects found and no unfixed findings.
+
+Left as is:
+- Old addresses with a trailing slash take one extra redirect, then reach the right page.
+- The home page Skills section still links to side projects on GitHub; its wording belongs to TASK-27.
+- `reminders/desktop.png`, which TASK-32 still lists, was deleted here because only a removed page needed it.
+<!-- SECTION:FINAL_SUMMARY:END -->

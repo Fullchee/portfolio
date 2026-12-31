@@ -45,9 +45,7 @@ function HomePage() {
       <AboutMe />
       <Skills />
       <h2 className="pb-8 font-mono-display text-2xl tracking-wider">Experience</h2>
-      <CaseStudyList kind="role" />
-      <h2 className="py-8 font-mono-display text-2xl tracking-wider">Projects</h2>
-      <CaseStudyList kind="project" />
+      <CaseStudyList />
     </>
   );
 }

@@ -1,14 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { siteBaseUrl } from "#lib/metadata";
-import { caseStudiesOf, caseStudyUrl, type CaseStudyKind } from "#lib/caseStudy";
+import { caseStudyUrl } from "#lib/caseStudy";
+import { roles } from "#lib/roles";
 
-const caseStudyLinks = (kind: CaseStudyKind) =>
-  caseStudiesOf(kind)
-    .map(
-      (caseStudy) =>
-        `- [${caseStudy.title}](${siteBaseUrl}${caseStudyUrl(caseStudy)}): ${caseStudy.description}`,
-    )
-    .join("\n");
+const caseStudyLinks = roles
+  .map((role) => `- [${role.title}](${siteBaseUrl}${caseStudyUrl(role)}): ${role.description}`)
+  .join("\n");
 
 /** Lists the site's pages for language models, per https://llmstxt.org/. */
 const llmsText = () => `# Fullchee Zhang
@@ -17,11 +14,7 @@ const llmsText = () => `# Fullchee Zhang
 
 ## Experience
 
-${caseStudyLinks("role")}
-
-## Projects
-
-${caseStudyLinks("project")}
+${caseStudyLinks}
 
 ## Writing
 

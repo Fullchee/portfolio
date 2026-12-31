@@ -42,7 +42,7 @@ Each file in `app/routes/` is a route, and `app/routes/__root.tsx` is the shared
 `/ai` and each `/llm/<name>` page set their date with `<LastUpdated date="…" />` in their MDX file. Change it when the content changes.
 
 - `/` home
-- `/project` and `/project/<name>` project case studies
+- `/work` list of roles
 - `/role/<name>` role case studies
 - `/uses`, `/ai` and `/llm/<name>` (MDX)
 - `/attributions`

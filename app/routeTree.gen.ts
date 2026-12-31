@@ -17,13 +17,9 @@ import { Route as MdxExampleRouteImport } from './routes/mdx-example'
 import { Route as SentryExamplePageRouteImport } from './routes/sentry-example-page'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as UsesRouteImport } from './routes/uses'
+import { Route as WorkRouteImport } from './routes/work'
 import { Route as ApiSentryExampleApiRouteImport } from './routes/api/sentry-example-api'
 import { Route as LlmCodeReviewRouteImport } from './routes/llm/code-review'
-import { Route as ProjectIndexRouteImport } from './routes/project/index'
-import { Route as ProjectBatchCalendarEventsRouteImport } from './routes/project/batch-calendar-events'
-import { Route as ProjectHongFaGraniteRouteImport } from './routes/project/hong-fa-granite'
-import { Route as ProjectRemindersRouteImport } from './routes/project/reminders'
-import { Route as ProjectTorontoWaterMonitorRouteImport } from './routes/project/toronto-water-monitor'
 import { Route as RoleFormaRouteImport } from './routes/role/forma'
 import { Route as RoleIbmRouteImport } from './routes/role/ibm'
 
@@ -67,6 +63,11 @@ const UsesRoute = UsesRouteImport.update({
   path: '/uses',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkRoute = WorkRouteImport.update({
+  id: '/work',
+  path: '/work',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiSentryExampleApiRoute = ApiSentryExampleApiRouteImport.update({
   id: '/api/sentry-example-api',
   path: '/api/sentry-example-api',
@@ -77,33 +78,6 @@ const LlmCodeReviewRoute = LlmCodeReviewRouteImport.update({
   path: '/llm/code-review',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProjectIndexRoute = ProjectIndexRouteImport.update({
-  id: '/project/',
-  path: '/project/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProjectBatchCalendarEventsRoute =
-  ProjectBatchCalendarEventsRouteImport.update({
-    id: '/project/batch-calendar-events',
-    path: '/project/batch-calendar-events',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ProjectHongFaGraniteRoute = ProjectHongFaGraniteRouteImport.update({
-  id: '/project/hong-fa-granite',
-  path: '/project/hong-fa-granite',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProjectRemindersRoute = ProjectRemindersRouteImport.update({
-  id: '/project/reminders',
-  path: '/project/reminders',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProjectTorontoWaterMonitorRoute =
-  ProjectTorontoWaterMonitorRouteImport.update({
-    id: '/project/toronto-water-monitor',
-    path: '/project/toronto-water-monitor',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const RoleFormaRoute = RoleFormaRouteImport.update({
   id: '/role/forma',
   path: '/role/forma',
@@ -124,15 +98,11 @@ export interface FileRoutesByFullPath {
   '/sentry-example-page': typeof SentryExamplePageRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/uses': typeof UsesRoute
+  '/work': typeof WorkRoute
   '/api/sentry-example-api': typeof ApiSentryExampleApiRoute
   '/llm/code-review': typeof LlmCodeReviewRoute
-  '/project/batch-calendar-events': typeof ProjectBatchCalendarEventsRoute
-  '/project/hong-fa-granite': typeof ProjectHongFaGraniteRoute
-  '/project/reminders': typeof ProjectRemindersRoute
-  '/project/toronto-water-monitor': typeof ProjectTorontoWaterMonitorRoute
   '/role/forma': typeof RoleFormaRoute
   '/role/ibm': typeof RoleIbmRoute
-  '/project/': typeof ProjectIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -143,15 +113,11 @@ export interface FileRoutesByTo {
   '/sentry-example-page': typeof SentryExamplePageRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/uses': typeof UsesRoute
+  '/work': typeof WorkRoute
   '/api/sentry-example-api': typeof ApiSentryExampleApiRoute
   '/llm/code-review': typeof LlmCodeReviewRoute
-  '/project/batch-calendar-events': typeof ProjectBatchCalendarEventsRoute
-  '/project/hong-fa-granite': typeof ProjectHongFaGraniteRoute
-  '/project/reminders': typeof ProjectRemindersRoute
-  '/project/toronto-water-monitor': typeof ProjectTorontoWaterMonitorRoute
   '/role/forma': typeof RoleFormaRoute
   '/role/ibm': typeof RoleIbmRoute
-  '/project': typeof ProjectIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -163,15 +129,11 @@ export interface FileRoutesById {
   '/sentry-example-page': typeof SentryExamplePageRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/uses': typeof UsesRoute
+  '/work': typeof WorkRoute
   '/api/sentry-example-api': typeof ApiSentryExampleApiRoute
   '/llm/code-review': typeof LlmCodeReviewRoute
-  '/project/batch-calendar-events': typeof ProjectBatchCalendarEventsRoute
-  '/project/hong-fa-granite': typeof ProjectHongFaGraniteRoute
-  '/project/reminders': typeof ProjectRemindersRoute
-  '/project/toronto-water-monitor': typeof ProjectTorontoWaterMonitorRoute
   '/role/forma': typeof RoleFormaRoute
   '/role/ibm': typeof RoleIbmRoute
-  '/project/': typeof ProjectIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -184,15 +146,11 @@ export interface FileRouteTypes {
     | '/sentry-example-page'
     | '/sitemap.xml'
     | '/uses'
+    | '/work'
     | '/api/sentry-example-api'
     | '/llm/code-review'
-    | '/project/batch-calendar-events'
-    | '/project/hong-fa-granite'
-    | '/project/reminders'
-    | '/project/toronto-water-monitor'
     | '/role/forma'
     | '/role/ibm'
-    | '/project/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -203,15 +161,11 @@ export interface FileRouteTypes {
     | '/sentry-example-page'
     | '/sitemap.xml'
     | '/uses'
+    | '/work'
     | '/api/sentry-example-api'
     | '/llm/code-review'
-    | '/project/batch-calendar-events'
-    | '/project/hong-fa-granite'
-    | '/project/reminders'
-    | '/project/toronto-water-monitor'
     | '/role/forma'
     | '/role/ibm'
-    | '/project'
   id:
     | '__root__'
     | '/'
@@ -222,15 +176,11 @@ export interface FileRouteTypes {
     | '/sentry-example-page'
     | '/sitemap.xml'
     | '/uses'
+    | '/work'
     | '/api/sentry-example-api'
     | '/llm/code-review'
-    | '/project/batch-calendar-events'
-    | '/project/hong-fa-granite'
-    | '/project/reminders'
-    | '/project/toronto-water-monitor'
     | '/role/forma'
     | '/role/ibm'
-    | '/project/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -242,15 +192,11 @@ export interface RootRouteChildren {
   SentryExamplePageRoute: typeof SentryExamplePageRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   UsesRoute: typeof UsesRoute
+  WorkRoute: typeof WorkRoute
   ApiSentryExampleApiRoute: typeof ApiSentryExampleApiRoute
   LlmCodeReviewRoute: typeof LlmCodeReviewRoute
-  ProjectBatchCalendarEventsRoute: typeof ProjectBatchCalendarEventsRoute
-  ProjectHongFaGraniteRoute: typeof ProjectHongFaGraniteRoute
-  ProjectRemindersRoute: typeof ProjectRemindersRoute
-  ProjectTorontoWaterMonitorRoute: typeof ProjectTorontoWaterMonitorRoute
   RoleFormaRoute: typeof RoleFormaRoute
   RoleIbmRoute: typeof RoleIbmRoute
-  ProjectIndexRoute: typeof ProjectIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -311,6 +257,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UsesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work': {
+      id: '/work'
+      path: '/work'
+      fullPath: '/work'
+      preLoaderRoute: typeof WorkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/sentry-example-api': {
       id: '/api/sentry-example-api'
       path: '/api/sentry-example-api'
@@ -323,41 +276,6 @@ declare module '@tanstack/react-router' {
       path: '/llm/code-review'
       fullPath: '/llm/code-review'
       preLoaderRoute: typeof LlmCodeReviewRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/project/': {
-      id: '/project/'
-      path: '/project'
-      fullPath: '/project/'
-      preLoaderRoute: typeof ProjectIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/project/batch-calendar-events': {
-      id: '/project/batch-calendar-events'
-      path: '/project/batch-calendar-events'
-      fullPath: '/project/batch-calendar-events'
-      preLoaderRoute: typeof ProjectBatchCalendarEventsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/project/hong-fa-granite': {
-      id: '/project/hong-fa-granite'
-      path: '/project/hong-fa-granite'
-      fullPath: '/project/hong-fa-granite'
-      preLoaderRoute: typeof ProjectHongFaGraniteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/project/reminders': {
-      id: '/project/reminders'
-      path: '/project/reminders'
-      fullPath: '/project/reminders'
-      preLoaderRoute: typeof ProjectRemindersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/project/toronto-water-monitor': {
-      id: '/project/toronto-water-monitor'
-      path: '/project/toronto-water-monitor'
-      fullPath: '/project/toronto-water-monitor'
-      preLoaderRoute: typeof ProjectTorontoWaterMonitorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/role/forma': {
@@ -386,15 +304,11 @@ const rootRouteChildren: RootRouteChildren = {
   SentryExamplePageRoute: SentryExamplePageRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   UsesRoute: UsesRoute,
+  WorkRoute: WorkRoute,
   ApiSentryExampleApiRoute: ApiSentryExampleApiRoute,
   LlmCodeReviewRoute: LlmCodeReviewRoute,
-  ProjectBatchCalendarEventsRoute: ProjectBatchCalendarEventsRoute,
-  ProjectHongFaGraniteRoute: ProjectHongFaGraniteRoute,
-  ProjectRemindersRoute: ProjectRemindersRoute,
-  ProjectTorontoWaterMonitorRoute: ProjectTorontoWaterMonitorRoute,
   RoleFormaRoute: RoleFormaRoute,
   RoleIbmRoute: RoleIbmRoute,
-  ProjectIndexRoute: ProjectIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

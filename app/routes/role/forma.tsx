@@ -3,7 +3,7 @@ import { CaseStudySection } from "#components/caseStudy/CaseStudySection";
 import { RolePage } from "#components/role/RolePage";
 import { caseStudyHead, getCaseStudy } from "#lib/caseStudy";
 
-const role = getCaseStudy("role", "forma");
+const role = getCaseStudy("forma");
 
 export const Route = createFileRoute("/role/forma")({
   head: () => caseStudyHead(role),

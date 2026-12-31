@@ -1,10 +1,15 @@
-import type { CaseStudyFields } from "#lib/caseStudy";
+import type { SiteImage } from "#lib/metadata";
 
-export type Role = CaseStudyFields & { kind: "role" };
+export interface Role {
+  slug: string;
+  title: string;
+  description: string;
+  image: SiteImage;
+  ogImage?: SiteImage;
+}
 
 export const roles: Role[] = [
   {
-    kind: "role",
     slug: "forma",
     title: "Working at Forma",
     description: "My time as a full-stack developer at Forma.ai",
@@ -16,7 +21,6 @@ export const roles: Role[] = [
     },
   },
   {
-    kind: "role",
     slug: "ibm",
     title: "Working at IBM",
     description: "My time as a front-end developer at IBM Canada",

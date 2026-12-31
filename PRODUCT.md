@@ -16,7 +16,7 @@ fullchee.com is Fullchee Zhang's personal portfolio. It exists to get Fullchee i
 
 ## Positioning
 
-A team force multiplier: a full-stack developer who makes the whole team faster through docs, tooling and teaching. Shipped apps are supporting proof, not the headline. Most dev portfolios show only apps; this one shows how Fullchee raises a team's output.
+A team force multiplier: a full-stack developer who makes the whole team faster through docs, tooling and teaching. Shipped work is supporting proof, not the headline. Most dev portfolios show only apps; this one shows how Fullchee raises a team's output.
 
 ## Operating Context
 
@@ -27,8 +27,8 @@ A team force multiplier: a full-stack developer who makes the whole team faster 
 ## Capabilities and Constraints
 
 - TanStack Start, Tailwind CSS 4, TypeScript, MDX; hosted on Cloudflare Workers.
-- Routes: `/` home, `/project` and `/project/<slug>` case studies, `/uses`, `/ai`, `/llm/*`, `/attributions`.
-- Project records live in `lib/projects.ts`; terms are defined in `GLOSSARY.md`.
+- Routes: `/` home, `/work` list of roles, `/role/<slug>` case studies, `/uses`, `/ai`, `/llm/*`, `/attributions`.
+- Role records live in `lib/roles.ts`; terms are defined in `GLOSSARY.md`.
 - Dark mode is required.
 
 ## Brand Commitments
@@ -40,7 +40,7 @@ A team force multiplier: a full-stack developer who makes the whole team faster 
 
 - Docs-as-code: built Forma's internal MkDocs site alone, 30k+ words; public notes at fullcheezhang.com.
 - Teaching: led a monthly Dev Article Club at Forma; top contributor to TIL Slack channels.
-- Case studies: Forma, IBM, Toronto water monitor, Hong Fa Granite, Reminders, Batch calendar events (`lib/projects.ts`).
+- Case studies: Forma, IBM (`lib/roles.ts`).
 - Tooling pages: `/uses`, `/ai`, `/llm/code-review`.
 - Absent: Citylitics case study, testimonials, metrics on team impact. Do not invent them.
 - Citylitics limits: publish team results and team tooling. Describe product features in general terms, and leave out ticket keys, teammate names and private repo names.
@@ -48,10 +48,10 @@ A team force multiplier: a full-stack developer who makes the whole team faster 
 
 ## Product Principles
 
-1. Lead with the force-multiplier story; apps prove it, they don't replace it.
+1. Lead with the force-multiplier story; shipped work proves it, it doesn't replace it.
 2. Show evidence, not adjectives: link the docs, the tooling pages, the shipped work.
 3. Respect a skimming hiring manager: the pitch lands in the first screen.
-4. Side projects are cheap to make now, so they do not prove the pitch.
+4. Side projects are cheap to make now, so they do not prove the pitch. The site shows none.
 5. Keep copy current; a stale employer undermines every other claim.
 
 ## Accessibility & Inclusion

@@ -3,7 +3,8 @@ import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 import { routeTree } from "#app/routeTree.gen";
 import { LastUpdated } from "#components/LastUpdated";
-import { caseStudies, caseStudyUrl } from "#lib/caseStudy";
+import { caseStudyUrl } from "#lib/caseStudy";
+import { roles } from "#lib/roles";
 
 // Vitest blanks a stylesheet's URL, and React warns about an empty href.
 vi.mock("#styles/globals.css?url", () => ({ default: "/globals.css" }));
@@ -36,7 +37,7 @@ test.each(["/ai", ...llmUrls])("%s has no heading inside a list item", async (ur
   expect(await renderMain(url)).not.toMatch(/<li>\s*<h\d/);
 });
 
-test.each(caseStudies.map((caseStudy) => caseStudyUrl(caseStudy)))(
+test.each(roles.map((role) => caseStudyUrl(role)))(
   "the Case study %s shows no date",
   async (url) => {
     const main = await renderMain(url);

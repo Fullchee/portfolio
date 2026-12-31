@@ -11,7 +11,7 @@ Every page is still built ahead of time as HTML. Search engines, link previews a
 
 ## Consequences
 
-- `components/common/Image.tsx` replaces `next/image`. Cloudinary resizes its own images. Files in `public/` are served as they are, so shrink them before you commit them.
+- `components/common/Image.tsx` replaces `next/image`. Files in `public/` are served as they are, so shrink them before you commit them.
 - `styles/globals.css` holds the font faces and the Arial fallbacks that `next/font` generated.
 - `public/_redirects` holds the redirects, and `public/_headers` keeps the `workers.dev` address out of search results.
 - `@cloudflare/vite-plugin` stays on version 1, because version 2 does not read `wrangler.jsonc`. The owner's other apps use version 1 too.

@@ -8,9 +8,8 @@ import {
 } from "@tanstack/react-router";
 import { labelContrast, swipe } from "groundwork/testing";
 import { afterEach, beforeEach, describe, expect, test } from "vite-plus/test";
-import { cdp, page, userEvent } from "vite-plus/test/browser";
+import { cdp, page } from "vite-plus/test/browser";
 import { render } from "vitest-browser-react";
-import { ProjectOverview } from "#components/project/ProjectOverview";
 import { SiteFrame } from "#components/SiteFrame";
 import "#styles/globals.css";
 
@@ -18,7 +17,7 @@ const MIN_CONTRAST = 4.5;
 
 const PHONE = [390, 844] as const;
 
-const MENU = ["Home", "Projects", "Uses", "How I use AI", "Resume"];
+const MENU = ["Home", "Work", "Uses", "How I use AI", "Resume"];
 
 const renderSite = async () => {
   const root = createRootRoute({
@@ -32,7 +31,7 @@ const renderSite = async () => {
   const home = createRoute({
     getParentRoute: () => root,
     path: "/",
-    component: () => <ProjectOverview demoUrl="https://example.com" githubProject="example" />,
+    component: () => <h1>Home page</h1>,
   });
 
   const ai = createRoute({
@@ -52,7 +51,7 @@ const renderSite = async () => {
   });
 
   await render(<RouterProvider router={router} />);
-  await expect.element(page.getByRole("link", { name: "Launch" })).toBeVisible();
+  await expect.element(page.getByRole("heading", { name: "Home page" })).toBeVisible();
 };
 
 const setScheme = (value: string) =>
@@ -118,16 +117,6 @@ describe.each(["light", "dark"])("in %s mode, WCAG AA contrast holds", (scheme) 
 
   afterEach(async () => {
     await cdp().send("Emulation.setEmulatedMedia", { features: [] });
-  });
-
-  test.each(["Launch", "GitHub"])("for the %s link, at rest and under a pointer", async (name) => {
-    const link = page.getByRole("link", { name, exact: true }).first();
-    await userEvent.unhover(link);
-    expect(await settledContrast(link.element())).toBeGreaterThanOrEqual(MIN_CONTRAST);
-
-    await link.hover();
-    await expect.poll(() => link.element().matches(":hover")).toBe(true);
-    expect(await settledContrast(link.element())).toBeGreaterThanOrEqual(MIN_CONTRAST);
   });
 
   test("for each menu row, at rest and under a pointer", async () => {

@@ -1,8 +1,6 @@
 import { SkillList } from "#components/skill/SkillList";
 import type { SkillId } from "#lib/skills";
 
-// TODO: clicking on the skill will filter the projects with that skill
-
 const frontendSkills: SkillId[] = [
   "react",
   "typescript",
