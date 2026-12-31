@@ -39,6 +39,8 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 
 Each file in `app/routes/` is a route, and `app/routes/__root.tsx` is the shared layout. MDX text lives in `app/content/`. The build saves every page as HTML.
 
+`/ai` and each `/llm/<name>` page set their date with `<LastUpdated date="…" />` in their MDX file. Change it when the content changes.
+
 - `/` home
 - `/project` and `/project/<name>` project case studies
 - `/role/<name>` role case studies

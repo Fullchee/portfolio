@@ -1,13 +1,16 @@
 ---
 id: TASK-29
 title: Add a "last updated" date to the AI pages
-status: To Do
-assignee: []
+status: Done
+assignee:
+  - '@Fullchee'
 created_date: '2026-11-15T05:55:30Z'
-updated_date: '2026-12-31T03:34:48Z'
+updated_date: '2026-12-31T13:31:49Z'
 field_updated_at:
+  status: '2026-12-31T13:31:49.913Z'
+  assignee: '2026-12-31T03:56:49.930Z'
   labels: '2026-12-31T03:33:16.042Z'
-  content: '2026-12-31T03:34:48.925Z'
+  content: '2026-12-31T13:31:49.913Z'
 labels:
   - enhancement
   - ready-for-agent
@@ -15,6 +18,15 @@ dependencies: []
 references:
   - https://github.com/Fullchee/portfolio/issues/29
 ordinal: 1000
+workflow_history:
+  - at: '2026-12-31T03:56:49Z'
+    from: To Do
+    status: In Progress
+  - at: '2026-12-31T13:31:49Z'
+    checked: {ac: [1, 2, 3, 4]}
+  - at: '2026-12-31T13:31:49Z'
+    from: In Progress
+    status: Done
 ---
 
 ## Description
@@ -33,10 +45,10 @@ Source: `docs/research/portfolio-site-in-the-age-of-ai.md` (recommendation 5). T
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `/ai` and every `/llm/*` page show a visible "Last updated" date in the prerendered HTML.
-- [ ] #2 Each date is set by hand in one place per page; the visible text and the `<time>` element both use it.
-- [ ] #3 `bun run check` fails when a new `/llm/*` page has no date.
-- [ ] #4 Case study pages show no date.
+- [x] #1 `/ai` and every `/llm/*` page show a visible "Last updated" date in the prerendered HTML.
+- [x] #2 Each date is set by hand in one place per page; the visible text and the `<time>` element both use it.
+- [x] #3 `bun run check` fails when a new `/llm/*` page has no date.
+- [x] #4 Case study pages show no date.
 <!-- AC:END -->
 
 ## Comments
@@ -118,3 +130,9 @@ The task's acceptance criteria are the contract.
 
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+/ai and /llm/code-review show a hand-set Last updated date through one LastUpdated component. A test renders every /llm/* route and fails when one has no date; case studies show none.
+<!-- SECTION:FINAL_SUMMARY:END -->

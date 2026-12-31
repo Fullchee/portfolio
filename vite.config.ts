@@ -12,7 +12,7 @@ import { lint } from "./tools/oxlint/config.ts";
 // The Cloudflare plugin starts workerd, which cannot load the test runner.
 const plugins =
   process.env["VITEST"] === "true"
-    ? [viteReact(), tailwindcss()]
+    ? [{ enforce: "pre", ...mdx() }, viteReact(), tailwindcss()]
     : [
         cloudflare({ viteEnvironment: { name: "ssr" } }),
         tanstackStart({
@@ -75,7 +75,7 @@ export default defineConfig({
         extends: true,
         test: {
           name: "node",
-          include: ["{scripts,lib,components}/**/*.test.ts"],
+          include: ["{scripts,lib,components}/**/*.test.ts", "app/**/*.test.tsx"],
           // Each prune-worktrees test runs dozens of git commands.
           testTimeout: 30_000,
         },
