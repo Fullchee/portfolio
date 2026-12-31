@@ -20,7 +20,7 @@ A team force multiplier: a full-stack developer who makes the whole team faster 
 
 ## Operating Context
 
-- Current role: full-stack developer at Citylitics. The home intro and case studies still name Forma.ai as current and must be updated.
+- Current role: full-stack developer at Citylitics. Forma was 2021 to 2025. The résumé PDF still names Forma as current and must be updated.
 - Visitors arrive from a résumé, LinkedIn or a shared link, often on a phone.
 - Reference pages (`/uses`, `/ai`, `/llm/code-review`) double as evidence of opinionated tooling practice.
 
@@ -28,7 +28,7 @@ A team force multiplier: a full-stack developer who makes the whole team faster 
 
 - TanStack Start, Tailwind CSS 4, TypeScript, MDX; hosted on Cloudflare Workers.
 - Routes: `/` home, `/project` and `/project/<slug>` case studies, `/uses`, `/ai`, `/llm/*`, `/attributions`.
-- Project records live in `lib/projects.ts`; terms are defined in `CONTEXT.md` (Project, Case study, Skill).
+- Project records live in `lib/projects.ts`; terms are defined in `GLOSSARY.md`.
 - Dark mode is required.
 
 ## Brand Commitments
@@ -43,13 +43,16 @@ A team force multiplier: a full-stack developer who makes the whole team faster 
 - Case studies: Forma, IBM, Toronto water monitor, Hong Fa Granite, Reminders, Batch calendar events (`lib/projects.ts`).
 - Tooling pages: `/uses`, `/ai`, `/llm/code-review`.
 - Absent: Citylitics case study, testimonials, metrics on team impact. Do not invent them.
+- Citylitics limits: publish team results and team tooling. Describe product features in general terms, and leave out ticket keys, teammate names and private repo names.
+- Team tooling: a Claude Code plugin that takes work from ticket to reviewed pull request, started December 2026, with no measured effect yet. The public, personal version is https://fullchee.github.io/skills/, and several of its skills are forks.
 
 ## Product Principles
 
 1. Lead with the force-multiplier story; apps prove it, they don't replace it.
 2. Show evidence, not adjectives: link the docs, the tooling pages, the shipped work.
 3. Respect a skimming hiring manager: the pitch lands in the first screen.
-4. Keep copy current; a stale employer undermines every other claim.
+4. Side projects are cheap to make now, so they do not prove the pitch.
+5. Keep copy current; a stale employer undermines every other claim.
 
 ## Accessibility & Inclusion
 
