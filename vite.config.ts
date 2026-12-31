@@ -93,8 +93,6 @@ export default defineConfig({
       "app/routeTree.gen.ts",
       "*.mdx",
       "tools/oxlint/anti-slop/",
-      ".agents/skills/",
-      "skills-lock.json",
     ],
   },
   lint,
